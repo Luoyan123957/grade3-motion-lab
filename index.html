@@ -1,0 +1,3585 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>直线运动和曲线运动 · 三年级科学互动实验室</title>
+<style>
+  :root {
+    --sky-top: #1E74D0;
+    --sky-mid: #63B8F6;
+    --sky-bottom: #E8F5FF;
+    --straight: #1D6BFF;
+    --straight-soft: #EAF2FF;
+    --straight-border: #8CB7FF;
+    --curve: #FF8A1E;
+    --curve-soft: #FFF3E6;
+    --curve-border: #FFC085;
+    --deep-blue: #0E2A47;
+    --deep-blue-92: rgba(14, 42, 71, 0.94);
+    --ink: #122943;
+    --ink-muted: #4A6583;
+    --surface: #FFFFFF;
+    --surface-subtle: #F4F9FF;
+    --success: #16A34A;
+    --success-soft: #E9FBF0;
+    --warn: #D97706;
+    --warn-soft: #FEF3C7;
+    --danger: #DC2626;
+    --shadow-card: 0 14px 36px rgba(14, 42, 71, 0.14);
+    --shadow-soft: 0 6px 18px rgba(14, 42, 71, 0.08);
+    --font-main: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", sans-serif;
+    --text-h2: 26px;
+    --text-body: 20px;
+    --text-sm: 17px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #0F3460;
+    font-family: var(--font-main);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+    touch-action: manipulation;
+  }
+
+  #viewport {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    overflow: clip;
+    background: radial-gradient(circle at 50% 20%, #1C5FA8 0%, #0D2948 100%);
+  }
+
+  #stage {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 52%, var(--sky-bottom) 100%);
+    transform-origin: center center;
+    transform: translate(-50%, -50%) scale(1);
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
+  }
+
+  /* Decorative soft sky clouds */
+  .sky-decor {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+  }
+
+  .cloud {
+    position: absolute;
+    opacity: 0.42;
+    animation: cloudDrift 48s linear infinite;
+  }
+
+  .cloud-1 { top: 44px; left: -120px; width: 320px; animation-duration: 58s; }
+  .cloud-2 { top: 120px; left: 1260px; width: 260px; animation-duration: 72s; animation-delay: -18s; opacity: 0.32; }
+  .cloud-3 { bottom: 68px; left: 460px; width: 380px; animation-duration: 64s; animation-delay: -32s; opacity: 0.28; }
+
+  @keyframes cloudDrift {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(220px); }
+  }
+
+  /* Top Navigation Bar */
+  .topbar {
+    position: relative;
+    z-index: 10;
+    height: 88px;
+    padding: 0 36px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(255, 255, 255, 0.16);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.32);
+    backdrop-filter: blur(10px);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: #FFFFFF;
+  }
+
+  .brand-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 16px rgba(14, 42, 71, 0.18);
+  }
+
+  .brand-title {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    text-shadow: 0 2px 8px rgba(14, 42, 71, 0.24);
+  }
+
+  .brand-sub {
+    font-size: 16px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.9);
+    margin-top: 2px;
+  }
+
+  .nav-tabs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px;
+    border-radius: 999px;
+    background: rgba(14, 42, 71, 0.24);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+  }
+
+  .nav-tab {
+    border: none;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.94);
+    font-family: var(--font-main);
+    font-size: 20px;
+    font-weight: 700;
+    padding: 12px 26px;
+    border-radius: 999px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+                color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+                transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .nav-tab:hover {
+    background: rgba(255, 255, 255, 0.16);
+  }
+
+  .nav-tab.active {
+    background: #FFFFFF;
+    color: var(--deep-blue);
+    box-shadow: 0 6px 16px rgba(14, 42, 71, 0.22);
+  }
+
+  .nav-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    font-size: 16px;
+    font-weight: 800;
+    background: rgba(255, 255, 255, 0.24);
+    color: #FFFFFF;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .nav-tab.active .nav-num {
+    background: var(--straight);
+    color: #FFFFFF;
+  }
+
+  .mute-btn {
+    border: 2px solid rgba(255, 255, 255, 0.65);
+    background: rgba(255, 255, 255, 0.92);
+    color: var(--deep-blue);
+    font-family: var(--font-main);
+    font-size: 18px;
+    font-weight: 700;
+    padding: 10px 20px;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 6px 16px rgba(14, 42, 71, 0.15);
+    transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
+                background-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .mute-btn:hover {
+    transform: translateY(-1px);
+    background: #FFFFFF;
+  }
+
+  .mute-btn.muted {
+    background: rgba(14, 42, 71, 0.72);
+    color: #DCE9F7;
+    border-color: rgba(255, 255, 255, 0.35);
+  }
+
+  /* Main Module Area */
+  .main-area {
+    position: relative;
+    z-index: 5;
+    flex: 1;
+    padding: 20px 36px 26px;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .module-view {
+    display: none;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+  }
+
+  .module-view.active {
+    display: flex;
+  }
+
+  /* Shared White Card */
+  .card {
+    background: var(--surface);
+    border-radius: 26px;
+    box-shadow: var(--shadow-card);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+  }
+
+  /* =========================
+     MODULE 1: VIRTUAL BALL LAB
+     ========================= */
+  #mod-lab {
+    gap: 24px;
+    align-items: stretch;
+  }
+
+  .lab-canvas-card {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    background: #F7FBFF;
+  }
+
+  #labCanvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .lab-legend {
+    position: absolute;
+    top: 18px;
+    left: 22px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 10px 20px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid #D3E6FA;
+    box-shadow: var(--shadow-soft);
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--ink);
+    pointer-events: none;
+  }
+
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .slow-indicator {
+    position: absolute;
+    top: 18px;
+    right: 22px;
+    padding: 10px 20px;
+    border-radius: 999px;
+    background: var(--deep-blue);
+    color: #FFFFFF;
+    font-size: 17px;
+    font-weight: 700;
+    box-shadow: var(--shadow-soft);
+    opacity: 0;
+    transform: translateY(-6px);
+    transition: opacity 200ms cubic-bezier(0.22, 1, 0.36, 1),
+                transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+  }
+
+  .slow-indicator.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .lab-conclusion {
+    position: absolute;
+    left: 28px;
+    right: 28px;
+    bottom: 20px;
+    padding: 18px 28px;
+    border-radius: 20px;
+    background: var(--deep-blue-92);
+    color: #FFFFFF;
+    font-size: 23px;
+    font-weight: 700;
+    text-align: center;
+    letter-spacing: 0.01em;
+    box-shadow: 0 12px 30px rgba(14, 42, 71, 0.32);
+    border: 2px solid rgba(114, 198, 255, 0.45);
+    opacity: 0;
+    transform: translateY(16px);
+    pointer-events: none;
+    transition: opacity 240ms cubic-bezier(0.22, 1, 0.36, 1),
+                transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .lab-conclusion.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .hl-blue {
+    color: #79BAFF;
+  }
+
+  .hl-orange {
+    color: #FFB266;
+  }
+
+  .hl-gold {
+    color: #FFE066;
+  }
+
+  /* Lab Right Control Panel */
+  .lab-panel {
+    width: 472px;
+    flex-shrink: 0;
+    padding: 26px 26px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .panel-heading {
+    font-size: var(--text-h2);
+    font-weight: 800;
+    color: var(--deep-blue);
+    letter-spacing: -0.02em;
+  }
+
+  .mode-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .mode-option {
+    width: 100%;
+    text-align: left;
+    border: 2px solid #DCE8F6;
+    background: var(--surface-subtle);
+    border-radius: 18px;
+    padding: 15px 18px;
+    cursor: pointer;
+    font-family: var(--font-main);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    transition: border-color 170ms cubic-bezier(0.22, 1, 0.36, 1),
+                background-color 170ms cubic-bezier(0.22, 1, 0.36, 1),
+                transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 170ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .mode-option:hover {
+    border-color: var(--straight-border);
+    background: #FFFFFF;
+  }
+
+  .mode-option.active {
+    border-color: var(--straight);
+    background: #FFFFFF;
+    box-shadow: 0 8px 20px rgba(29, 107, 255, 0.14);
+  }
+
+  .mode-option[data-mode="curve"].active {
+    border-color: var(--curve);
+    box-shadow: 0 8px 20px rgba(255, 138, 30, 0.16);
+  }
+
+  .mode-option[data-mode="compound"].active {
+    border-color: #1D6BFF;
+    background: linear-gradient(135deg, #F6FAFF 0%, #FFF9F2 100%);
+    box-shadow: 0 8px 22px rgba(29, 107, 255, 0.16);
+  }
+
+  .mode-icon-box {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #EAF3FF;
+  }
+
+  .mode-option[data-mode="curve"] .mode-icon-box {
+    background: #FFF1E2;
+  }
+
+  .mode-option[data-mode="compound"] .mode-icon-box {
+    background: linear-gradient(135deg, #E5F0FF 0%, #FFEEDB 100%);
+  }
+
+  .mode-text-wrap {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .mode-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .mode-title {
+    font-size: 21px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+
+  .mode-focus-tag {
+    font-size: 14px;
+    font-weight: 700;
+    color: #FFFFFF;
+    background: linear-gradient(90deg, var(--straight), var(--curve));
+    padding: 3px 10px;
+    border-radius: 999px;
+    flex-shrink: 0;
+  }
+
+  .mode-desc {
+    font-size: var(--text-sm);
+    color: var(--ink-muted);
+    margin-top: 3px;
+  }
+
+  /* Thrust Control Block */
+  .thrust-box {
+    padding: 18px 20px;
+    border-radius: 18px;
+    background: #F4F9FF;
+    border: 1px solid #D3E6FA;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .thrust-box.hidden {
+    display: none;
+  }
+
+  .thrust-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: var(--text-body);
+    font-weight: 800;
+    color: var(--deep-blue);
+  }
+
+  .thrust-value {
+    color: var(--straight);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .thrust-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 12px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #63B8F6 0%, #1D6BFF 50%, #FF8A1E 100%);
+    outline: none;
+    cursor: pointer;
+  }
+
+  .thrust-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    border: 4px solid var(--deep-blue);
+    box-shadow: 0 4px 10px rgba(14, 42, 71, 0.25);
+    cursor: pointer;
+  }
+
+  .thrust-stops {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .thrust-stop-btn {
+    border: 1px solid #C8DDF5;
+    background: #FFFFFF;
+    color: var(--ink-muted);
+    font-family: var(--font-main);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    padding: 7px 0;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+                color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 150ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .thrust-stop-btn.active {
+    background: var(--deep-blue);
+    color: #FFFFFF;
+    border-color: var(--deep-blue);
+  }
+
+  /* Lab Observation Status (for Mode 1 & 2) */
+  .observe-box {
+    padding: 16px 20px;
+    border-radius: 18px;
+    background: #F4F9FF;
+    border: 1px solid #D3E6FA;
+    font-size: var(--text-sm);
+    line-height: 1.55;
+    color: var(--ink);
+  }
+
+  .observe-box.hidden {
+    display: none;
+  }
+
+  .observe-title {
+    font-size: var(--text-body);
+    font-weight: 800;
+    color: var(--deep-blue);
+    margin-bottom: 6px;
+  }
+
+  /* Lab Actions */
+  .lab-primary-btn {
+    width: 100%;
+    border: none;
+    border-radius: 18px;
+    padding: 18px 24px;
+    background: linear-gradient(135deg, #1D6BFF 0%, #0F52D6 100%);
+    color: #FFFFFF;
+    font-family: var(--font-main);
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    box-shadow: 0 10px 24px rgba(29, 107, 255, 0.32);
+    transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 150ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .lab-primary-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 28px rgba(29, 107, 255, 0.38);
+  }
+
+  .lab-primary-btn:active {
+    transform: translateY(1px);
+  }
+
+  .lab-primary-btn.orange-cta {
+    background: linear-gradient(135deg, #FF942B 0%, #E67108 100%);
+    box-shadow: 0 10px 24px rgba(255, 138, 30, 0.34);
+  }
+
+  .lab-util-row {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 12px;
+  }
+
+  .util-btn {
+    border: 2px solid #CFE1F6;
+    background: #FFFFFF;
+    color: var(--deep-blue);
+    font-family: var(--font-main);
+    font-size: 18px;
+    font-weight: 700;
+    padding: 13px 14px;
+    border-radius: 15px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 160ms cubic-bezier(0.22, 1, 0.36, 1),
+                color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .util-btn:hover {
+    background: #EEF5FF;
+    border-color: var(--straight);
+  }
+
+  .util-btn.slow-on {
+    background: #FFF3E0;
+    border-color: var(--curve);
+    color: #B45309;
+  }
+
+  .deep-tip-card {
+    margin-top: auto;
+    padding: 18px 20px;
+    border-radius: 18px;
+    background: var(--deep-blue);
+    color: #F1F7FF;
+    font-size: var(--text-sm);
+    line-height: 1.6;
+  }
+
+  .deep-tip-label {
+    font-size: 18px;
+    font-weight: 800;
+    color: #7ED0FF;
+    margin-bottom: 6px;
+  }
+
+  /* =========================
+     MODULE 2: SORTING CHALLENGE
+     ========================= */
+  #mod-sort {
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .sort-top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 26px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .sort-prompt-text {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--deep-blue);
+  }
+
+  .sort-progress-wrap {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .progress-segs {
+    display: flex;
+    gap: 6px;
+  }
+
+  .progress-seg {
+    width: 34px;
+    height: 14px;
+    border-radius: 999px;
+    background: #D9E8F7;
+    transition: background-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+                transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .progress-seg.filled {
+    background: #22C55E;
+    transform: scaleY(1.1);
+  }
+
+  .progress-label {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--deep-blue);
+    font-variant-numeric: tabular-nums;
+    min-width: 112px;
+    text-align: right;
+  }
+
+  .sort-reset-btn {
+    border: 2px solid #CFE1F6;
+    background: #F4F9FF;
+    color: var(--deep-blue);
+    font-family: var(--font-main);
+    font-size: 18px;
+    font-weight: 700;
+    padding: 8px 18px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .sort-reset-btn:hover {
+    background: #E5F1FF;
+    border-color: var(--straight);
+  }
+
+  /* Drop Zones */
+  .buckets-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    height: 374px;
+    flex-shrink: 0;
+  }
+
+  .bucket {
+    position: relative;
+    border-radius: 26px;
+    background: #FFFFFF;
+    box-shadow: var(--shadow-card);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 3px solid transparent;
+    cursor: pointer;
+    transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .bucket[data-type="straight"] { border-color: #9DC3FF; }
+  .bucket[data-type="curve"] { border-color: #FFC690; }
+  .bucket[data-type="compound"] { border-color: #9FC5FA; }
+
+  .bucket.drag-hover,
+  .bucket.selectable-hover:hover {
+    transform: translateY(-4px) scale(1.012);
+    box-shadow: 0 18px 36px rgba(14, 42, 71, 0.22);
+  }
+
+  .bucket[data-type="straight"].drag-hover { border-color: var(--straight); }
+  .bucket[data-type="curve"].drag-hover { border-color: var(--curve); }
+  .bucket[data-type="compound"].drag-hover { border-color: var(--straight); }
+
+  .bucket.flash-success {
+    border-color: var(--success) !important;
+    box-shadow: 0 0 0 6px rgba(34, 197, 94, 0.28), 0 16px 32px rgba(22, 163, 74, 0.22);
+  }
+
+  .bucket-header {
+    padding: 16px 22px;
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .bucket[data-type="straight"] .bucket-header {
+    background: linear-gradient(135deg, #1D6BFF 0%, #3B82F6 100%);
+  }
+
+  .bucket[data-type="curve"] .bucket-header {
+    background: linear-gradient(135deg, #FF8A1E 0%, #F97316 100%);
+  }
+
+  .bucket[data-type="compound"] .bucket-header {
+    background: linear-gradient(135deg, #1D6BFF 0%, #FF8A1E 100%);
+  }
+
+  .bucket-title {
+    font-size: 26px;
+    font-weight: 800;
+  }
+
+  .bucket-sub {
+    font-size: 16px;
+    opacity: 0.94;
+    margin-top: 2px;
+  }
+
+  .bucket-body {
+    flex: 1;
+    padding: 16px;
+    margin: 14px;
+    border-radius: 18px;
+    border: 2.5px dashed #C7DDF6;
+    background: #F8FBFF;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    align-content: center;
+    position: relative;
+  }
+
+  .bucket[data-type="curve"] .bucket-body {
+    border-color: #FFD2A6;
+    background: #FFFBF7;
+  }
+
+  .bucket[data-type="compound"] .bucket-body {
+    border-color: #B8D2F8;
+    background: linear-gradient(135deg, #F5F9FF 0%, #FFF9F2 100%);
+  }
+
+  .bucket-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+    font-weight: 700;
+    color: #89A3BE;
+    pointer-events: none;
+  }
+
+  .bucket-body.has-items .bucket-placeholder {
+    display: none;
+  }
+
+  .placed-chip {
+    background: var(--success-soft);
+    border: 2px solid #4ADE80;
+    border-radius: 16px;
+    padding: 12px 10px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    text-align: center;
+    animation: popIn 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .placed-chip svg {
+    width: 112px;
+    height: 70px;
+  }
+
+  .placed-chip-label {
+    font-size: 18px;
+    font-weight: 800;
+    color: #14532D;
+    line-height: 1.25;
+  }
+
+  @keyframes popIn {
+    0% { transform: scale(0.75); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  /* Lower Cards Tray */
+  .cards-tray {
+    flex: 1;
+    min-height: 0;
+    padding: 18px 22px;
+    border-radius: 26px;
+    background: rgba(255, 255, 255, 0.86);
+    border: 2px solid rgba(255, 255, 255, 0.9);
+    box-shadow: var(--shadow-soft);
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 18px;
+    align-items: center;
+  }
+
+  .motion-card {
+    height: 274px;
+    border-radius: 22px;
+    background: #FFFFFF;
+    border: 3px solid #D5E6F9;
+    box-shadow: 0 8px 20px rgba(14, 42, 71, 0.1);
+    padding: 16px 14px 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    cursor: grab;
+    touch-action: none;
+    position: relative;
+    transition: transform 170ms cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 170ms cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 170ms cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .motion-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--straight);
+    box-shadow: 0 14px 28px rgba(29, 107, 255, 0.18);
+  }
+
+  .motion-card.selected {
+    border-color: var(--straight);
+    background: #F0F7FF;
+    transform: translateY(-8px);
+    box-shadow: 0 0 0 5px rgba(29, 107, 255, 0.22), 0 16px 30px rgba(29, 107, 255, 0.22);
+  }
+
+  .motion-card.dragging-source {
+    opacity: 0.28;
+    transform: scale(0.96);
+  }
+
+  .motion-card.placed {
+    opacity: 0.22;
+    pointer-events: none;
+    border-style: dashed;
+    box-shadow: none;
+    background: #F4F8FC;
+  }
+
+  .motion-card.shake {
+    animation: cardShake 440ms cubic-bezier(0.36, 0.07, 0.19, 0.97);
+    border-color: var(--curve);
+  }
+
+  @keyframes cardShake {
+    0%, 100% { transform: translateX(0); }
+    18% { transform: translateX(-11px); }
+    36% { transform: translateX(11px); }
+    54% { transform: translateX(-8px); }
+    72% { transform: translateX(8px); }
+    88% { transform: translateX(-4px); }
+  }
+
+  .motion-card-art {
+    width: 100%;
+    height: 162px;
+    border-radius: 16px;
+    background: #F5FAFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .motion-card-title {
+    font-size: 21px;
+    font-weight: 800;
+    color: var(--deep-blue);
+    text-align: center;
+    line-height: 1.25;
+  }
+
+  .motion-card-hint {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink-muted);
+  }
+
+  /* Drag Ghost & Fly Ghost */
+  .drag-ghost {
+    position: fixed;
+    z-index: 9999;
+    pointer-events: none;
+    width: 268px;
+    height: 256px;
+    border-radius: 22px;
+    background: #FFFFFF;
+    border: 3px solid var(--straight);
+    box-shadow: 0 22px 48px rgba(14, 42, 71, 0.34);
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    transform-origin: center center;
+  }
+
+  /* Bottom Deep-Sea Blue Feedback Bar (Module 2) */
+  .sort-feedback {
+    height: 90px;
+    flex-shrink: 0;
+    border-radius: 20px;
+    background: var(--deep-blue);
+    color: #FFFFFF;
+    padding: 0 28px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 22px;
+    font-weight: 700;
+    box-shadow: 0 10px 26px rgba(14, 42, 71, 0.24);
+    border: 2px solid rgba(114, 198, 255, 0.35);
+    transition: border-color 200ms cubic-bezier(0.22, 1, 0.36, 1),
+                background-color 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .sort-feedback.fb-success {
+    background: #0F3D2E;
+    border-color: #4ADE80;
+  }
+
+  .sort-feedback.fb-warn {
+    background: #3F270B;
+    border-color: #FFB266;
+  }
+
+  .fb-badge {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    background: rgba(255, 255, 255, 0.16);
+  }
+
+  /* Victory Celebration Overlay */
+  .victory-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 60;
+    background: rgba(14, 42, 71, 0.56);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .victory-overlay.visible {
+    display: flex;
+  }
+
+  #confettiCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .victory-card {
+    position: relative;
+    z-index: 2;
+    width: 720px;
+    background: #FFFFFF;
+    border-radius: 32px;
+    padding: 40px 44px 36px;
+    text-align: center;
+    box-shadow: 0 28px 70px rgba(14, 42, 71, 0.38);
+    border: 4px solid #FFE066;
+    animation: popIn 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .victory-close {
+    position: absolute;
+    top: 18px;
+    right: 20px;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: none;
+    background: #EFF5FC;
+    color: var(--deep-blue);
+    font-size: 24px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .victory-title {
+    font-size: 42px;
+    font-weight: 900;
+    color: var(--deep-blue);
+    margin: 12px 0 10px;
+  }
+
+  .victory-desc {
+    font-size: 22px;
+    color: var(--ink-muted);
+    line-height: 1.55;
+    margin-bottom: 26px;
+  }
+
+  .victory-actions {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+  }
+
+  .victory-btn-primary {
+    border: none;
+    border-radius: 16px;
+    padding: 15px 30px;
+    background: linear-gradient(135deg, #1D6BFF, #0F52D6);
+    color: #FFFFFF;
+    font-family: var(--font-main);
+    font-size: 21px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .victory-btn-secondary {
+    border: 2px solid #C6DDF6;
+    border-radius: 16px;
+    padding: 15px 28px;
+    background: #F4F9FF;
+    color: var(--deep-blue);
+    font-family: var(--font-main);
+    font-size: 21px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  /* =========================
+     MODULE 3: SCIENCE DETECTIVE
+     ========================= */
+  #mod-detective {
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .det-stage-card {
+    height: 526px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .det-stage-bar {
+    height: 74px;
+    padding: 0 28px;
+    border-bottom: 1px solid #DFECF9;
+    background: #F8FBFF;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .det-stage-title {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--deep-blue);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .det-controls {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .det-toggle-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 20px;
+    border-radius: 999px;
+    background: #EAF2FF;
+    border: 2px solid var(--straight);
+    color: var(--deep-blue);
+    font-size: 19px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .det-toggle-label.off {
+    background: #F1F5F9;
+    border-color: #CBD5E1;
+    color: var(--ink-muted);
+  }
+
+  .det-toggle-label input {
+    width: 22px;
+    height: 22px;
+    accent-color: var(--straight);
+    cursor: pointer;
+  }
+
+  .det-canvas-wrap {
+    position: relative;
+    flex: 1;
+    background: #F7FBFF;
+  }
+
+  #detCanvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  /* Lower Quiz + Truth Bubble Card */
+  .det-quiz-card {
+    flex: 1;
+    min-height: 0;
+    padding: 28px 36px;
+    display: grid;
+    grid-template-columns: 0.94fr 1.06fr;
+    gap: 32px;
+    align-items: center;
+  }
+
+  .det-question-col {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .det-q-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .det-q-icon {
+    width: 58px;
+    height: 58px;
+    border-radius: 18px;
+    background: #EAF2FF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .det-q-title {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--straight);
+  }
+
+  .det-q-text {
+    font-size: 30px;
+    font-weight: 900;
+    color: var(--deep-blue);
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+  }
+
+  .det-btn-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .det-choice-btn {
+    border: 3px solid #C6DDF6;
+    background: #F6FAFF;
+    color: var(--deep-blue);
+    font-family: var(--font-main);
+    font-size: 30px;
+    font-weight: 900;
+    padding: 22px 24px;
+    border-radius: 22px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    box-shadow: var(--shadow-soft);
+    transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+                background-color 160ms cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 160ms cubic-bezier(0.22, 1, 0.36, 1),
+                color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .det-choice-btn:hover {
+    transform: translateY(-3px);
+    border-color: var(--straight);
+    background: #FFFFFF;
+  }
+
+  .det-choice-btn.picked-right {
+    background: #16A34A;
+    border-color: #15803D;
+    color: #FFFFFF;
+    box-shadow: 0 12px 26px rgba(22, 163, 74, 0.32);
+  }
+
+  .det-choice-btn.picked-wrong {
+    background: #FFF3E6;
+    border-color: var(--curve);
+    color: #B45309;
+    animation: cardShake 420ms cubic-bezier(0.36, 0.07, 0.19, 0.97);
+  }
+
+  /* Truth Bubble */
+  .det-truth-bubble {
+    position: relative;
+    height: 100%;
+    border-radius: 26px;
+    padding: 28px 34px;
+    background: #F2F7FD;
+    border: 3px dashed #B9D4F2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+    transition: background-color 240ms cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .det-truth-bubble.revealed {
+    background: var(--deep-blue);
+    border: 3px solid #63B8F6;
+    color: #FFFFFF;
+    box-shadow: 0 14px 34px rgba(14, 42, 71, 0.24);
+  }
+
+  .det-truth-bubble.revealed::before {
+    content: "";
+    position: absolute;
+    left: -16px;
+    top: 50%;
+    transform: translateY(-50%);
+    border-width: 14px 16px 14px 0;
+    border-style: solid;
+    border-color: transparent var(--deep-blue) transparent transparent;
+  }
+
+  .truth-placeholder {
+    text-align: center;
+    color: #5E7A99;
+    font-size: 23px;
+    font-weight: 700;
+    line-height: 1.6;
+  }
+
+  .truth-content {
+    display: none;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .det-truth-bubble.revealed .truth-placeholder {
+    display: none;
+  }
+
+  .det-truth-bubble.revealed .truth-content {
+    display: flex;
+    animation: popIn 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .truth-verdict {
+    font-size: 26px;
+    font-weight: 900;
+    color: #4ADE80;
+  }
+
+  .truth-verdict.warn-verdict {
+    color: #FFB266;
+  }
+
+  .truth-main {
+    font-size: 23px;
+    font-weight: 700;
+    line-height: 1.55;
+    color: #FFFFFF;
+  }
+
+  .truth-rule {
+    padding: 14px 18px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.12);
+    border-left: 5px solid #63B8F6;
+    font-size: 20px;
+    font-weight: 700;
+    color: #DDF0FF;
+    line-height: 1.45;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cloud { animation: none; }
+    .motion-card.shake, .det-choice-btn.picked-wrong { animation: none; }
+    * { transition-duration: 0.01ms !important; }
+  }
+</style>
+</head>
+<body>
+<div id="viewport">
+  <div id="stage">
+    <!-- Sunny Sky Soft Clouds -->
+    <div class="sky-decor" aria-hidden="true">
+      <svg class="cloud cloud-1" viewBox="0 0 320 120" fill="none">
+        <path d="M56 102H268C292 102 310 85 310 64C310 45 295 30 276 28C268 11 250 0 229 0C205 0 185 15 178 36C170 31 160 28 150 28C125 28 104 45 100 68C96 66 90 64 84 64C64 64 48 80 48 98C48 100 52 102 56 102Z" fill="white"/>
+      </svg>
+      <svg class="cloud cloud-2" viewBox="0 0 260 100" fill="none">
+        <path d="M40 88H222C242 88 256 74 256 56C256 39 242 26 225 26C216 10 198 0 178 0C156 0 137 14 131 33C124 29 115 27 106 27C85 27 68 42 64 62C46 63 32 74 32 84C32 87 36 88 40 88Z" fill="white"/>
+      </svg>
+      <svg class="cloud cloud-3" viewBox="0 0 380 120" fill="none">
+        <path d="M52 104H324C352 104 374 84 374 60C374 39 356 22 334 21C322 7 302 0 280 0C250 0 225 18 216 42C205 35 192 31 178 31C148 31 124 50 118 74C112 72 104 70 96 70C70 70 48 86 48 100C48 102 50 104 52 104Z" fill="white"/>
+      </svg>
+    </div>
+
+    <!-- Top Navigation Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="34" height="34" viewBox="0 0 34 34" fill="none">
+            <line x1="4" y1="10" x2="24" y2="10" stroke="#1D6BFF" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="5 4"/>
+            <polygon points="31,10 23,5.5 23,14.5" fill="#1D6BFF"/>
+            <path d="M4 25 C 12 25, 14 18, 24 22" stroke="#FF8A1E" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="5 4" fill="none"/>
+            <polygon points="31,24 22.5,18.5 23.5,27" fill="#FF8A1E"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">直线运动和曲线运动</div>
+          <div class="brand-sub">小学三年级科学 · 互动实验课件</div>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" role="tablist" aria-label="互动教学模块">
+        <button class="nav-tab active" role="tab" aria-selected="true" data-module="lab" id="tab-lab">
+          <span class="nav-num">1</span>虚拟推球实验室
+        </button>
+        <button class="nav-tab" role="tab" aria-selected="false" data-module="sort" id="tab-sort">
+          <span class="nav-num">2</span>运动分类大闯关
+        </button>
+        <button class="nav-tab" role="tab" aria-selected="false" data-module="detective" id="tab-detective">
+          <span class="nav-num">3</span>科学小侦探
+        </button>
+      </nav>
+
+      <button class="mute-btn" id="muteBtn" type="button" aria-pressed="false">
+        <span id="muteIcon" aria-hidden="true">🔊</span>
+        <span id="muteText">音效已开</span>
+      </button>
+    </header>
+
+    <!-- Main Interactive Workspace -->
+    <main class="main-area">
+      <!-- ==================== MODULE 1 ==================== -->
+      <section class="module-view active" id="mod-lab" aria-label="虚拟推球实验室">
+        <div class="card lab-canvas-card">
+          <canvas id="labCanvas" width="1352" height="946"></canvas>
+
+          <div class="lab-legend">
+            <span class="legend-item">
+              <svg width="46" height="14" viewBox="0 0 46 14" fill="none">
+                <line x1="2" y1="7" x2="34" y2="7" stroke="#1D6BFF" stroke-width="4" stroke-dasharray="7 5" stroke-linecap="round"/>
+                <polygon points="44,7 33,1.5 33,12.5" fill="#1D6BFF"/>
+              </svg>
+              直线运动轨迹
+            </span>
+            <span class="legend-item">
+              <svg width="46" height="16" viewBox="0 0 46 16" fill="none">
+                <path d="M2 12 Q 18 1, 34 9" stroke="#FF8A1E" stroke-width="4" stroke-dasharray="7 5" stroke-linecap="round" fill="none"/>
+                <polygon points="44,12 33,4 32,14" fill="#FF8A1E"/>
+              </svg>
+              曲线运动轨迹
+            </span>
+          </div>
+
+          <div class="slow-indicator" id="labSlowBadge">🐢 慢动作演示中 · 0.5x</div>
+
+          <div class="lab-conclusion" id="labConclusion"></div>
+        </div>
+
+        <aside class="card lab-panel">
+          <h2 class="panel-heading">选择实验模式</h2>
+
+          <div class="mode-list" role="radiogroup" aria-label="推球实验模式">
+            <button type="button" class="mode-option active" data-mode="straight" id="mode-straight">
+              <div class="mode-icon-box" aria-hidden="true">
+                <svg width="34" height="34" viewBox="0 0 34 34" fill="none">
+                  <rect x="4" y="21" width="26" height="7" rx="2" fill="#FACC15" stroke="#B45309" stroke-width="1.5"/>
+                  <line x1="6" y1="14" x2="23" y2="14" stroke="#1D6BFF" stroke-width="3" stroke-dasharray="4 3"/>
+                  <polygon points="30,14 23,10 23,18" fill="#1D6BFF"/>
+                  <circle cx="11" cy="14" r="5" fill="#1D6BFF" stroke="#FFFFFF" stroke-width="2"/>
+                </svg>
+              </div>
+              <div class="mode-text-wrap">
+                <div class="mode-title-row">
+                  <span class="mode-title">沿直尺推小球</span>
+                </div>
+                <div class="mode-desc">观察小球贴着直尺笔直滚动的轨迹</div>
+              </div>
+            </button>
+
+            <button type="button" class="mode-option" data-mode="curve" id="mode-curve">
+              <div class="mode-icon-box" aria-hidden="true">
+                <svg width="34" height="34" viewBox="0 0 34 34" fill="none">
+                  <path d="M5 24 C 12 24, 12 10, 22 10 C 26 10, 28 14, 29 17" stroke="#93C5FD" stroke-width="8" stroke-linecap="round" fill="none" opacity="0.5"/>
+                  <path d="M5 24 C 12 24, 12 10, 22 10 C 26 10, 28 14, 29 17" stroke="#FF8A1E" stroke-width="3" stroke-dasharray="4 3" stroke-linecap="round" fill="none"/>
+                  <circle cx="15" cy="14" r="4.5" fill="#FF8A1E" stroke="#FFFFFF" stroke-width="1.8"/>
+                </svg>
+              </div>
+              <div class="mode-text-wrap">
+                <div class="mode-title-row">
+                  <span class="mode-title">沿弯道滚小球</span>
+                </div>
+                <div class="mode-desc">观察小球穿过透明弧形管道的轨迹</div>
+              </div>
+            </button>
+
+            <button type="button" class="mode-option" data-mode="compound" id="mode-compound">
+              <div class="mode-icon-box" aria-hidden="true">
+                <svg width="34" height="34" viewBox="0 0 34 34" fill="none">
+                  <rect x="3" y="16" width="14" height="4" rx="1.5" fill="#C68B59"/>
+                  <line x1="4" y1="12" x2="17" y2="12" stroke="#1D6BFF" stroke-width="3" stroke-dasharray="3.5 2.5"/>
+                  <path d="M17 12 Q 27 12, 30 28" stroke="#FF8A1E" stroke-width="3" stroke-dasharray="3.5 2.5" fill="none"/>
+                  <circle cx="17" cy="12" r="4.2" fill="#1D6BFF" stroke="#FFFFFF" stroke-width="1.5"/>
+                </svg>
+              </div>
+              <div class="mode-text-wrap">
+                <div class="mode-title-row">
+                  <span class="mode-title">击球冲出桌面</span>
+                  <span class="mode-focus-tag">核心重点</span>
+                </div>
+                <div class="mode-desc">先直后弯，认识生活中的复合运动</div>
+              </div>
+            </button>
+          </div>
+
+          <!-- Thrust Control (Mode 3 only) -->
+          <div class="thrust-box hidden" id="thrustBox">
+            <div class="thrust-header">
+              <span>推力大小调节</span>
+              <span class="thrust-value" id="thrustLabel">中等推力</span>
+            </div>
+            <input type="range" id="thrustSlider" class="thrust-slider" min="1" max="3" step="1" value="2" aria-label="推力大小" />
+            <div class="thrust-stops">
+              <button type="button" class="thrust-stop-btn" data-thrust="1">轻推</button>
+              <button type="button" class="thrust-stop-btn active" data-thrust="2">中等</button>
+              <button type="button" class="thrust-stop-btn" data-thrust="3">用力</button>
+            </div>
+          </div>
+
+          <!-- Observation Info (Mode 1 & 2) -->
+          <div class="observe-box" id="observeBox">
+            <div class="observe-title">实验步骤小指引</div>
+            <div id="observeText">点击下方「轻轻一推」，仔细看小球贴着直尺向前滚动时，身后留下的蓝色虚线是什么形状。</div>
+          </div>
+
+          <button type="button" class="lab-primary-btn" id="labLaunchBtn">
+            <span id="labLaunchIcon" aria-hidden="true">▶</span>
+            <span id="labLaunchText">轻轻一推</span>
+          </button>
+
+          <div class="lab-util-row">
+            <button type="button" class="util-btn" id="labSlowBtn" aria-pressed="false">
+              <span>🐢</span><span>慢动作 0.5x</span>
+            </button>
+            <button type="button" class="util-btn" id="labResetBtn">
+              <span>↺</span><span>重播 / 清空轨迹</span>
+            </button>
+          </div>
+
+          <div class="deep-tip-card">
+            <div class="deep-tip-label">科学观察提示</div>
+            <div id="labTipText">紧盯小球经过的路线：贴着直尺前进没有拐弯，留下的轨迹是一条笔直的蓝色虚线，这就是直线运动。</div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- ==================== MODULE 2 ==================== -->
+      <section class="module-view" id="mod-sort" aria-label="运动分类大闯关">
+        <div class="sort-top-bar">
+          <div class="sort-prompt-text">拖动卡片，或先点卡片再点分类框，把 6 种运动送回家！</div>
+          <div class="sort-progress-wrap">
+            <div class="progress-segs" id="progressSegs" aria-hidden="true">
+              <div class="progress-seg"></div>
+              <div class="progress-seg"></div>
+              <div class="progress-seg"></div>
+              <div class="progress-seg"></div>
+              <div class="progress-seg"></div>
+              <div class="progress-seg"></div>
+            </div>
+            <div class="progress-label" id="progressLabel">进度 0 / 6</div>
+            <button type="button" class="sort-reset-btn" id="sortResetBtn">↺ 重新闯关</button>
+          </div>
+        </div>
+
+        <div class="buckets-grid">
+          <div class="bucket" data-type="straight" id="bucket-straight" role="button" tabindex="0" aria-label="直线运动分类框">
+            <div class="bucket-header">
+              <div>
+                <div class="bucket-title">直线运动</div>
+                <div class="bucket-sub">路线笔直不拐弯</div>
+              </div>
+              <svg width="78" height="28" viewBox="0 0 78 28" fill="none" aria-hidden="true">
+                <line x1="6" y1="14" x2="58" y2="14" stroke="white" stroke-width="5" stroke-dasharray="9 6" stroke-linecap="round"/>
+                <polygon points="73,14 57,5 57,23" fill="white"/>
+              </svg>
+            </div>
+            <div class="bucket-body" id="bucket-body-straight">
+              <div class="bucket-placeholder">把「直线运动」卡片放在这里</div>
+            </div>
+          </div>
+
+          <div class="bucket" data-type="curve" id="bucket-curve" role="button" tabindex="0" aria-label="曲线运动分类框">
+            <div class="bucket-header">
+              <div>
+                <div class="bucket-title">曲线运动</div>
+                <div class="bucket-sub">路线弯曲有转弯</div>
+              </div>
+              <svg width="78" height="32" viewBox="0 0 78 32" fill="none" aria-hidden="true">
+                <path d="M6 24 C 24 2, 42 28, 60 11" stroke="white" stroke-width="5" stroke-dasharray="9 6" stroke-linecap="round" fill="none"/>
+                <polygon points="73,6 56,6 64,20" fill="white"/>
+              </svg>
+            </div>
+            <div class="bucket-body" id="bucket-body-curve">
+              <div class="bucket-placeholder">把「曲线运动」卡片放在这里</div>
+            </div>
+          </div>
+
+          <div class="bucket" data-type="compound" id="bucket-compound" role="button" tabindex="0" aria-label="复合运动分类框">
+            <div class="bucket-header">
+              <div>
+                <div class="bucket-title">复合运动</div>
+                <div class="bucket-sub">既有直线又有曲线</div>
+              </div>
+              <svg width="82" height="34" viewBox="0 0 82 34" fill="none" aria-hidden="true">
+                <line x1="6" y1="12" x2="38" y2="12" stroke="white" stroke-width="5" stroke-dasharray="8 5" stroke-linecap="round"/>
+                <path d="M38 12 Q 58 12, 66 26" stroke="#FFE066" stroke-width="5" stroke-dasharray="8 5" stroke-linecap="round" fill="none"/>
+                <polygon points="72,32 58,25 71,19" fill="#FFE066"/>
+              </svg>
+            </div>
+            <div class="bucket-body" id="bucket-body-compound">
+              <div class="bucket-placeholder">把「复合运动」卡片放在这里</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cards-tray" id="cardsTray"></div>
+
+        <div class="sort-feedback" id="sortFeedback" role="status" aria-live="polite">
+          <span class="fb-badge" id="sortFbIcon" aria-hidden="true">💡</span>
+          <span id="sortFbText">小提示：可以直接用鼠标拖动卡片放进框里，也可以先点击选中一张卡片，再点击上方对应的分类框！</span>
+        </div>
+
+        <!-- Completion Celebration Modal -->
+        <div class="victory-overlay" id="victoryOverlay">
+          <canvas id="confettiCanvas" width="1920" height="1080"></canvas>
+          <div class="victory-card">
+            <button type="button" class="victory-close" id="victoryCloseBtn" aria-label="关闭弹窗">×</button>
+            <svg width="96" height="96" viewBox="0 0 96 96" fill="none" aria-hidden="true">
+              <circle cx="48" cy="48" r="44" fill="#FFF7D6" stroke="#FACC15" stroke-width="4"/>
+              <path d="M30 28H66V44C66 54 58 62 48 62C38 62 30 54 30 44V28Z" fill="#F59E0B"/>
+              <path d="M30 33H20C20 44 24 50 31 51" stroke="#F59E0B" stroke-width="5" stroke-linecap="round"/>
+              <path d="M66 33H76C76 44 72 50 65 51" stroke="#F59E0B" stroke-width="5" stroke-linecap="round"/>
+              <rect x="43" y="61" width="10" height="12" fill="#D97706"/>
+              <rect x="33" y="72" width="30" height="8" rx="4" fill="#B45309"/>
+              <polygon points="48,35 51,42 58,42 52.5,46.5 54.5,53 48,49 41.5,53 43.5,46.5 38,42 45,42" fill="#FFFBEB"/>
+            </svg>
+            <div class="victory-title">恭喜通关：分类小达人！</div>
+            <div class="victory-desc">6 种生活和大国重器的运动你全都分对啦！判断运动类型只要盯紧「运动轨迹的形状」：笔直就是直线运动，弯曲就是曲线运动，既有直又有弯就是复合运动！</div>
+            <div class="victory-actions">
+              <button type="button" class="victory-btn-secondary" id="victoryReplayBtn">再闯一关</button>
+              <button type="button" class="victory-btn-primary" id="victoryNextBtn">去当科学小侦探 →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== MODULE 3 ==================== -->
+      <section class="module-view" id="mod-detective" aria-label="科学小侦探">
+        <div class="card det-stage-card">
+          <div class="det-stage-bar">
+            <div class="det-stage-title">
+              <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                <circle cx="14" cy="14" r="9" stroke="#1D6BFF" stroke-width="3.5" fill="#EAF2FF"/>
+                <line x1="21" y1="21" x2="29" y2="29" stroke="#0E2A47" stroke-width="4" stroke-linecap="round"/>
+              </svg>
+              科学小侦探：滚动的小球走的是直线还是曲线？
+            </div>
+
+            <div class="det-controls">
+              <label class="det-toggle-label" id="detTraceLabel">
+                <input type="checkbox" id="detTraceToggle" checked />
+                <span id="detTraceText">显示球心轨迹线</span>
+              </label>
+              <button type="button" class="util-btn" id="detSlowBtn" aria-pressed="false">
+                <span>🐢</span><span>慢动作 0.5x</span>
+              </button>
+              <button type="button" class="util-btn" id="detReplayBtn">
+                <span>↺</span><span>重新滚动</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="det-canvas-wrap">
+            <canvas id="detCanvas" width="1848" height="452"></canvas>
+          </div>
+        </div>
+
+        <div class="card det-quiz-card">
+          <div class="det-question-col">
+            <div class="det-q-header">
+              <div class="det-q-icon" aria-hidden="true">
+                <svg width="34" height="34" viewBox="0 0 34 34" fill="none">
+                  <circle cx="17" cy="17" r="14" fill="#1D6BFF"/>
+                  <text x="17" y="24" text-anchor="middle" fill="white" font-size="22" font-weight="800" font-family="Microsoft YaHei, sans-serif">?</text>
+                </svg>
+              </div>
+              <div class="det-q-title">侦探判断题 · 想一想再作答</div>
+            </div>
+
+            <div class="det-q-text">“小球在桌上是滚动的，所以它一定是曲线运动吗？”</div>
+
+            <div class="det-btn-row">
+              <button type="button" class="det-choice-btn" id="btnDetTrue" data-answer="true">
+                <span aria-hidden="true">⭕</span><span>对</span>
+              </button>
+              <button type="button" class="det-choice-btn" id="btnDetFalse" data-answer="false">
+                <span aria-hidden="true">❌</span><span>不对</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="det-truth-bubble" id="detTruthBubble" role="status" aria-live="polite">
+            <div class="truth-placeholder">
+              🕵️ 仔细观察上方带白色半径刻度线的小球：<br />
+              它一边自转滚动，一边怎么向前走？<br />
+              点击左侧「对」或「不对」，马上揭晓破案真相！
+            </div>
+
+            <div class="truth-content">
+              <div class="truth-verdict" id="truthVerdict"></div>
+              <div class="truth-main" id="truthMain"></div>
+              <div class="truth-rule">
+                核心口诀：「滚动」是运动形式，判断直线运动还是曲线运动，只看物体走过的路线形状！试着勾选上方「隐藏/显示球心轨迹线」亲自验证吧！
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  /* =========================================================
+     1. 16:9 VIEWPORT LOCKED SCALING (Zero scrollbars)
+     ========================================================= */
+  const viewportEl = document.getElementById('viewport');
+  const stageEl = document.getElementById('stage');
+  let stageScale = 1;
+
+  function fitStage() {
+    const vw = viewportEl.clientWidth || document.documentElement.clientWidth || window.innerWidth;
+    const vh = viewportEl.clientHeight || document.documentElement.clientHeight || window.innerHeight;
+    if (!vw || !vh) return;
+    const sw = vw / 1920;
+    const sh = vh / 1080;
+    stageScale = Math.min(sw, sh);
+    stageEl.style.transform = `translate(-50%, -50%) scale(${stageScale})`;
+  }
+  window.addEventListener('resize', fitStage);
+  window.addEventListener('orientationchange', fitStage);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) fitStage();
+  });
+  if (typeof ResizeObserver !== 'undefined') {
+    const ro = new ResizeObserver(fitStage);
+    ro.observe(viewportEl);
+  }
+  fitStage();
+  requestAnimationFrame(fitStage);
+
+  /* =========================================================
+     2. PURE OFFLINE WEBAUDIO SOUND ENGINE
+     ========================================================= */
+  const SoundFX = (() => {
+    let ctx = null;
+    let muted = false;
+
+    function ensureCtx() {
+      if (muted) return null;
+      if (!ctx) {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return null;
+        ctx = new AudioCtx();
+      }
+      if (ctx.state === 'suspended') {
+        ctx.resume().catch(() => {});
+      }
+      return ctx;
+    }
+
+    function tone(freq, startOffset, duration, type = 'sine', gainPeak = 0.14, freqEnd = null) {
+      const c = ensureCtx();
+      if (!c) return;
+      const now = c.currentTime + startOffset;
+      const osc = c.createOscillator();
+      const gain = c.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      if (freqEnd !== null) {
+        osc.frequency.exponentialRampToValueAtTime(Math.max(40, freqEnd), now + duration);
+      }
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(gainPeak, now + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+      osc.connect(gain);
+      gain.connect(c.destination);
+      osc.start(now);
+      osc.stop(now + duration + 0.02);
+    }
+
+    return {
+      unlock() {
+        ensureCtx();
+      },
+      isMuted() { return muted; },
+      toggleMute() {
+        muted = !muted;
+        if (!muted) this.click();
+        return muted;
+      },
+      click() {
+        tone(560, 0, 0.055, 'triangle', 0.08, 720);
+      },
+      launch() {
+        const c = ensureCtx();
+        if (!c) return;
+        // Soft airy whoosh + rising pitch
+        tone(240, 0, 0.22, 'sine', 0.12, 620);
+        tone(360, 0.03, 0.18, 'triangle', 0.06, 760);
+      },
+      edgeSwitch() {
+        tone(659.25, 0, 0.12, 'sine', 0.11);
+        tone(880.0, 0.07, 0.18, 'sine', 0.12);
+      },
+      bounce() {
+        tone(190, 0, 0.11, 'sine', 0.13, 82);
+      },
+      correct() {
+        // Cheerful marimba ding-dong!
+        tone(523.25, 0, 0.16, 'sine', 0.14);
+        tone(659.25, 0.08, 0.18, 'sine', 0.14);
+        tone(783.99, 0.16, 0.22, 'sine', 0.15);
+        tone(1046.5, 0.24, 0.34, 'triangle', 0.12);
+      },
+      wrong() {
+        // Soft encouraging gentle double-tone
+        tone(330, 0, 0.13, 'sine', 0.10, 290);
+        tone(277, 0.12, 0.18, 'sine', 0.10, 246);
+      },
+      victory() {
+        const notes = [523.25, 659.25, 783.99, 1046.5, 1318.5, 1567.98];
+        notes.forEach((f, idx) => {
+          tone(f, idx * 0.085, 0.36, 'triangle', 0.12);
+          tone(f * 0.5, idx * 0.085, 0.32, 'sine', 0.06);
+        });
+      }
+    };
+  })();
+
+  const muteBtn = document.getElementById('muteBtn');
+  const muteIcon = document.getElementById('muteIcon');
+  const muteText = document.getElementById('muteText');
+  muteBtn.addEventListener('click', () => {
+    const isMuted = SoundFX.toggleMute();
+    muteBtn.classList.toggle('muted', isMuted);
+    muteBtn.setAttribute('aria-pressed', String(isMuted));
+    muteIcon.textContent = isMuted ? '🔇' : '🔊';
+    muteText.textContent = isMuted ? '已静音' : '音效已开';
+  });
+
+  // Unlock WebAudio reliably on first user gesture inside iframes (e.g. PowerPoint Web Viewer)
+  ['pointerdown', 'keydown'].forEach((evt) => {
+    window.addEventListener(evt, () => SoundFX.unlock(), { passive: true, once: true });
+  });
+
+  /* =========================================================
+     3. SHARED CANVAS DRAWING HELPERS (PPT-Aligned Aesthetics)
+     ========================================================= */
+  function drawGridBg(ctx, w, h, step = 40) {
+    ctx.fillStyle = '#F7FBFF';
+    ctx.fillRect(0, 0, w, h);
+
+    ctx.save();
+    ctx.lineWidth = 1;
+    for (let x = 0; x <= w; x += step) {
+      ctx.strokeStyle = (x % (step * 4) === 0) ? '#CBE1F7' : '#E3F0FC';
+      ctx.beginPath();
+      ctx.moveTo(x + 0.5, 0);
+      ctx.lineTo(x + 0.5, h);
+      ctx.stroke();
+    }
+    for (let y = 0; y <= h; y += step) {
+      ctx.strokeStyle = (y % (step * 4) === 0) ? '#CBE1F7' : '#E3F0FC';
+      ctx.beginPath();
+      ctx.moveTo(0, y + 0.5);
+      ctx.lineTo(w, y + 0.5);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function drawDashedTrajectory(ctx, points, color, withArrow = true, lineWidth = 8, arrowInset = 0) {
+    if (!points || points.length < 2) return;
+    ctx.save();
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+
+    const tracePath = () => {
+      ctx.beginPath();
+      ctx.moveTo(points[0].x, points[0].y);
+      for (let i = 1; i < points.length; i++) {
+        ctx.lineTo(points[i].x, points[i].y);
+      }
+    };
+
+    // Soft outer glow
+    ctx.setLineDash([16, 13]);
+    ctx.strokeStyle = color === '#1D6BFF' ? 'rgba(29, 107, 255, 0.24)' : 'rgba(255, 138, 30, 0.28)';
+    ctx.lineWidth = lineWidth + 10;
+    tracePath();
+    ctx.stroke();
+
+    // Crisp white casing for strong legibility over wood/grid/pipe
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.94)';
+    ctx.lineWidth = lineWidth + 4.5;
+    tracePath();
+    ctx.stroke();
+
+    // Vivid core dashed stroke
+    ctx.strokeStyle = color;
+    ctx.lineWidth = lineWidth;
+    tracePath();
+    ctx.stroke();
+
+    // Solid triangular arrow placed cleanly at end or inset behind the ball so it is never hidden
+    if (withArrow && points.length >= 2) {
+      let endIdx = points.length - 1;
+      if (arrowInset > 0) {
+        let accum = 0;
+        for (let i = points.length - 1; i > 0; i--) {
+          const seg = Math.hypot(points[i].x - points[i - 1].x, points[i].y - points[i - 1].y);
+          accum += seg;
+          if (accum >= arrowInset) {
+            endIdx = i - 1;
+            break;
+          }
+        }
+      }
+      if (endIdx >= 1) {
+        const end = points[endIdx];
+        let ref = points[endIdx - 1];
+        for (let i = endIdx - 1; i >= 0; i--) {
+          const dx = end.x - points[i].x;
+          const dy = end.y - points[i].y;
+          if (dx * dx + dy * dy >= 64) {
+            ref = points[i];
+            break;
+          }
+        }
+        const angle = Math.atan2(end.y - ref.y, end.x - ref.x);
+        ctx.setLineDash([]);
+        ctx.translate(end.x, end.y);
+        ctx.rotate(angle);
+        ctx.beginPath();
+        ctx.moveTo(15, 0);
+        ctx.lineTo(-10, -11);
+        ctx.lineTo(-6, 0);
+        ctx.lineTo(-10, 11);
+        ctx.closePath();
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.stroke();
+        ctx.fillStyle = color;
+        ctx.fill();
+      }
+    }
+    ctx.restore();
+  }
+
+  function drawPillLabel(ctx, text, x, y, bg, textColor = '#FFFFFF') {
+    ctx.save();
+    ctx.font = '800 20px "Microsoft YaHei", "PingFang SC", sans-serif';
+    const padX = 18;
+    const h = 40;
+    const w = ctx.measureText(text).width + padX * 2;
+    const rx = x - w / 2;
+    const ry = y - h / 2;
+
+    ctx.shadowColor = 'rgba(14, 42, 71, 0.2)';
+    ctx.shadowBlur = 12;
+    ctx.shadowOffsetY = 4;
+    ctx.fillStyle = bg;
+    ctx.beginPath();
+    ctx.roundRect(rx, ry, w, h, 20);
+    ctx.fill();
+
+    ctx.shadowColor = 'transparent';
+    ctx.fillStyle = textColor;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(text, x, y + 1);
+    ctx.restore();
+  }
+
+  function drawGlossyBall(ctx, x, y, r, rotation, primaryColor = '#2563EB', stripeColor = '#FFFFFF') {
+    ctx.save();
+    ctx.translate(x, y);
+
+    // Subtle drop shadow
+    ctx.beginPath();
+    ctx.arc(0, 4, r + 1, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(14, 42, 71, 0.18)';
+    ctx.fill();
+
+    // Base sphere gradient
+    const grad = ctx.createRadialGradient(-r * 0.35, -r * 0.35, r * 0.12, 0, 0, r);
+    if (primaryColor === '#2563EB') {
+      grad.addColorStop(0, '#60A5FA');
+      grad.addColorStop(0.55, '#1D6BFF');
+      grad.addColorStop(1, '#1E40AF');
+    } else if (primaryColor === '#FF8A1E') {
+      grad.addColorStop(0, '#FDBA74');
+      grad.addColorStop(0.55, '#FF8A1E');
+      grad.addColorStop(1, '#C2410C');
+    } else {
+      grad.addColorStop(0, '#FB7185');
+      grad.addColorStop(0.55, '#E11D48');
+      grad.addColorStop(1, '#9F1239');
+    }
+    ctx.beginPath();
+    ctx.arc(0, 0, r, 0, Math.PI * 2);
+    ctx.fillStyle = grad;
+    ctx.fill();
+
+    // Rotating radial line & tick marks so rolling is crystal clear
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(0, 0, r - 1.5, 0, Math.PI * 2);
+    ctx.clip();
+    ctx.rotate(rotation);
+
+    ctx.strokeStyle = stripeColor;
+    ctx.lineWidth = Math.max(3.5, r * 0.11);
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(r - 4, 0);
+    ctx.stroke();
+
+    // Small perpendicular ticks along the radius line
+    ctx.lineWidth = Math.max(2, r * 0.055);
+    for (let frac of [0.42, 0.7]) {
+      const tx = r * frac;
+      ctx.beginPath();
+      ctx.moveTo(tx, -r * 0.14);
+      ctx.lineTo(tx, r * 0.14);
+      ctx.stroke();
+    }
+
+    // Opposite faint dot + rim marker dot
+    ctx.beginPath();
+    ctx.arc(r * 0.84, 0, Math.max(4, r * 0.11), 0, Math.PI * 2);
+    ctx.fillStyle = '#FFE066';
+    ctx.fill();
+    ctx.restore();
+
+    // Outer white specular arc
+    ctx.beginPath();
+    ctx.arc(-r * 0.3, -r * 0.32, r * 0.22, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.38)';
+    ctx.fill();
+
+    // Crisp rim outline
+    ctx.beginPath();
+    ctx.arc(0, 0, r, 0, Math.PI * 2);
+    ctx.strokeStyle = '#FFFFFF';
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+
+    // Center dot
+    ctx.beginPath();
+    ctx.arc(0, 0, Math.max(4.5, r * 0.14), 0, Math.PI * 2);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fill();
+    ctx.strokeStyle = '#0E2A47';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.restore();
+  }
+
+  /* =========================================================
+     4. TOP TAB NAVIGATION
+     ========================================================= */
+  let activeModule = 'lab';
+  const navTabs = document.querySelectorAll('.nav-tab');
+  const moduleViews = {
+    lab: document.getElementById('mod-lab'),
+    sort: document.getElementById('mod-sort'),
+    detective: document.getElementById('mod-detective')
+  };
+
+  function switchModule(modName) {
+    if (!moduleViews[modName]) return;
+    activeModule = modName;
+    navTabs.forEach((btn) => {
+      const isAct = btn.dataset.module === modName;
+      btn.classList.toggle('active', isAct);
+      btn.setAttribute('aria-selected', String(isAct));
+    });
+    Object.entries(moduleViews).forEach(([k, el]) => {
+      el.classList.toggle('active', k === modName);
+    });
+    SoundFX.click();
+  }
+
+  navTabs.forEach((btn) => {
+    btn.addEventListener('click', () => switchModule(btn.dataset.module));
+  });
+
+  /* =========================================================
+     5. MODULE 1: VIRTUAL BALL PUSHING LAB
+     ========================================================= */
+  const labCanvas = document.getElementById('labCanvas');
+  const labCtx = labCanvas.getContext('2d');
+  const LAB_W = 1352;
+  const LAB_H = 946;
+
+  // Build smooth arc-length lookup table for curved pipe (Mode 2)
+  function evalPipeBezier(t) {
+    // Two joined smooth cubic segments forming a graceful S-curve inside 1352x946
+    if (t <= 0.5) {
+      const u = t * 2;
+      const p0 = { x: 165, y: 300 };
+      const p1 = { x: 430, y: 240 };
+      const p2 = { x: 470, y: 635 };
+      const p3 = { x: 700, y: 585 };
+      const m = 1 - u;
+      return {
+        x: m*m*m*p0.x + 3*m*m*u*p1.x + 3*m*u*u*p2.x + u*u*u*p3.x,
+        y: m*m*m*p0.y + 3*m*m*u*p1.y + 3*m*u*u*p2.y + u*u*u*p3.y
+      };
+    } else {
+      const u = (t - 0.5) * 2;
+      const p0 = { x: 700, y: 585 };
+      const p1 = { x: 930, y: 535 };
+      const p2 = { x: 895, y: 255 };
+      const p3 = { x: 1185, y: 405 };
+      const m = 1 - u;
+      return {
+        x: m*m*m*p0.x + 3*m*m*u*p1.x + 3*m*u*u*p2.x + u*u*u*p3.x,
+        y: m*m*m*p0.y + 3*m*m*u*p1.y + 3*m*u*u*p2.y + u*u*u*p3.y
+      };
+    }
+  }
+
+  const pipeSamples = [];
+  (() => {
+    const N = 260;
+    let totalLen = 0;
+    let prev = evalPipeBezier(0);
+    pipeSamples.push({ x: prev.x, y: prev.y, s: 0 });
+    for (let i = 1; i <= N; i++) {
+      const pt = evalPipeBezier(i / N);
+      totalLen += Math.hypot(pt.x - prev.x, pt.y - prev.y);
+      pipeSamples.push({ x: pt.x, y: pt.y, s: totalLen });
+      prev = pt;
+    }
+    pipeSamples.totalLen = totalLen;
+  })();
+
+  function samplePipeByDist(dist) {
+    const clamped = Math.max(0, Math.min(dist, pipeSamples.totalLen));
+    let lo = 0, hi = pipeSamples.length - 1;
+    while (lo < hi - 1) {
+      const mid = (lo + hi) >> 1;
+      if (pipeSamples[mid].s <= clamped) lo = mid;
+      else hi = mid;
+    }
+    const a = pipeSamples[lo];
+    const b = pipeSamples[hi];
+    const span = Math.max(0.0001, b.s - a.s);
+    const f = (clamped - a.s) / span;
+    return { x: a.x + (b.x - a.x) * f, y: a.y + (b.y - a.y) * f };
+  }
+
+  const labState = {
+    mode: 'straight', // 'straight' | 'curve' | 'compound'
+    slowMo: false,
+    thrust: 2, // 1=轻, 2=中, 3=重
+    running: false,
+    completed: false,
+    t: 0,
+    ballX: 215,
+    ballY: 512,
+    ballR: 28,
+    ballRot: 0,
+    straightTrail: [],
+    curveTrail: [],
+    crossedEdge: false,
+    edgeFlash: 0,
+    landed: false,
+    landX: 0,
+    bounceTime: 0,
+    pushAnim: 0
+  };
+
+  const MODE_META = {
+    straight: {
+      btnIcon: '▶',
+      btnText: '轻轻一推',
+      orangeBtn: false,
+      observe: '点击下方「轻轻一推」，仔细观察小球贴着直尺向前滚动时，身后留下的蓝色虚线是什么形状。',
+      tip: '紧盯小球经过的路线：贴着直尺前进没有拐弯，留下的轨迹是一条笔直的蓝色虚线，这就是直线运动。',
+      conclusionHtml: '实验结论：小球沿直尺笔直前进，运动轨迹是笔直的蓝线 → <span class="hl-blue">直线运动</span>'
+    },
+    curve: {
+      btnIcon: '▶',
+      btnText: '沿弯道滚球',
+      orangeBtn: true,
+      observe: '点击下方「沿弯道滚球」，观察小球沿着透明弧形管道不断改变方向时，身后画出什么轨迹。',
+      tip: '看弯道转弯处：小球的方向一直在变化，留下的轨迹是一条弯曲的橙色虚线，这就是曲线运动。',
+      conclusionHtml: '实验结论：小球沿弯道不断改变方向，运动轨迹是弯曲的橙线 → <span class="hl-orange">曲线运动</span>'
+    },
+    compound: {
+      btnIcon: '🚀',
+      btnText: '发射小球',
+      orangeBtn: false,
+      observe: '',
+      tip: '重点看小球冲出桌面边缘的瞬间：桌面上画蓝线，飞出后自动切换为橙线，先直后弯！',
+      conclusionHtml: '桌面上：<span class="hl-blue">直线运动</span> → 离开桌面：<span class="hl-orange">曲线运动</span> = <span class="hl-gold">复合运动</span>'
+    }
+  };
+
+  const THRUST_CONFIG = {
+    1: { label: '轻推（近落点）', vx: 265, gauge: 0.34 },
+    2: { label: '中等推力', vx: 420, gauge: 0.66 },
+    3: { label: '用力猛推（远落点）', vx: 565, gauge: 1.0 }
+  };
+
+  const labConclusionEl = document.getElementById('labConclusion');
+  const labSlowBadge = document.getElementById('labSlowBadge');
+  const thrustBox = document.getElementById('thrustBox');
+  const observeBox = document.getElementById('observeBox');
+  const observeText = document.getElementById('observeText');
+  const labTipText = document.getElementById('labTipText');
+  const labLaunchBtn = document.getElementById('labLaunchBtn');
+  const labLaunchIcon = document.getElementById('labLaunchIcon');
+  const labLaunchText = document.getElementById('labLaunchText');
+  const labSlowBtn = document.getElementById('labSlowBtn');
+  const labResetBtn = document.getElementById('labResetBtn');
+  const thrustSlider = document.getElementById('thrustSlider');
+  const thrustLabel = document.getElementById('thrustLabel');
+  const thrustStopBtns = document.querySelectorAll('.thrust-stop-btn');
+  const modeOptionBtns = document.querySelectorAll('.mode-option');
+
+  function resetLabState() {
+    labState.running = false;
+    labState.completed = false;
+    labState.t = 0;
+    labState.ballRot = 0;
+    labState.straightTrail = [];
+    labState.curveTrail = [];
+    labState.crossedEdge = false;
+    labState.edgeFlash = 0;
+    labState.landed = false;
+    labState.landX = 0;
+    labState.bounceTime = 0;
+    labState.pushAnim = 0;
+    labConclusionEl.classList.remove('visible');
+
+    if (labState.mode === 'straight') {
+      labState.ballR = 28;
+      labState.ballX = 215;
+      labState.ballY = 516;
+    } else if (labState.mode === 'curve') {
+      labState.ballR = 25;
+      labState.ballX = pipeSamples[0].x;
+      labState.ballY = pipeSamples[0].y;
+    } else {
+      labState.ballR = 26;
+      labState.ballX = 166;
+      labState.ballY = 338 - 26;
+    }
+  }
+
+  function selectLabMode(mode) {
+    labState.mode = mode;
+    modeOptionBtns.forEach((b) => b.classList.toggle('active', b.dataset.mode === mode));
+    const meta = MODE_META[mode];
+    labLaunchIcon.textContent = meta.btnIcon;
+    labLaunchText.textContent = meta.btnText;
+    labLaunchBtn.classList.toggle('orange-cta', meta.orangeBtn);
+    labTipText.textContent = meta.tip;
+
+    if (mode === 'compound') {
+      thrustBox.classList.remove('hidden');
+      observeBox.classList.add('hidden');
+    } else {
+      thrustBox.classList.add('hidden');
+      observeBox.classList.remove('hidden');
+      observeText.textContent = meta.observe;
+    }
+    resetLabState();
+    SoundFX.click();
+  }
+
+  function setThrust(val) {
+    const v = Math.max(1, Math.min(3, Number(val)));
+    labState.thrust = v;
+    thrustSlider.value = String(v);
+    thrustLabel.textContent = THRUST_CONFIG[v].label;
+    thrustStopBtns.forEach((b) => b.classList.toggle('active', Number(b.dataset.thrust) === v));
+    if (!labState.running && labState.completed) {
+      resetLabState();
+    }
+  }
+
+  function launchLabBall() {
+    resetLabState();
+    labState.running = true;
+    labState.pushAnim = 1.0;
+    if (labState.mode === 'straight') {
+      labState.straightTrail.push({ x: labState.ballX, y: labState.ballY });
+    } else if (labState.mode === 'curve') {
+      labState.curveTrail.push({ x: labState.ballX, y: labState.ballY });
+    } else {
+      labState.straightTrail.push({ x: labState.ballX, y: labState.ballY });
+    }
+    SoundFX.launch();
+  }
+
+  modeOptionBtns.forEach((b) => b.addEventListener('click', () => selectLabMode(b.dataset.mode)));
+  thrustSlider.addEventListener('input', (e) => setThrust(e.target.value));
+  thrustStopBtns.forEach((b) => b.addEventListener('click', () => {
+    setThrust(b.dataset.thrust);
+    SoundFX.click();
+  }));
+  labLaunchBtn.addEventListener('click', launchLabBall);
+
+  labSlowBtn.addEventListener('click', () => {
+    labState.slowMo = !labState.slowMo;
+    labSlowBtn.classList.toggle('slow-on', labState.slowMo);
+    labSlowBtn.setAttribute('aria-pressed', String(labState.slowMo));
+    labSlowBadge.classList.toggle('visible', labState.slowMo);
+    SoundFX.click();
+  });
+
+  labResetBtn.addEventListener('click', () => {
+    // If trajectory is already shown or finished, clear cleanly; if already empty, replay directly
+    if (labState.straightTrail.length > 0 || labState.curveTrail.length > 0 || labState.running) {
+      resetLabState();
+      SoundFX.click();
+    } else {
+      launchLabBall();
+    }
+  });
+
+  function updateLab(dt) {
+    const scaleDt = dt * (labState.slowMo ? 0.5 : 1.0);
+    if (labState.pushAnim > 0) {
+      labState.pushAnim = Math.max(0, labState.pushAnim - scaleDt * 3.2);
+    }
+    if (labState.edgeFlash > 0) {
+      labState.edgeFlash = Math.max(0, labState.edgeFlash - scaleDt * 1.4);
+    }
+
+    if (!labState.running) return;
+    labState.t += scaleDt;
+
+    if (labState.mode === 'straight') {
+      const startX = 215;
+      const endX = 1145;
+      const speed = 385; // px/s
+      const dist = Math.min(endX - startX, labState.t * speed);
+      labState.ballX = startX + dist;
+      labState.ballY = 516;
+      labState.ballRot = dist / labState.ballR;
+
+      const last = labState.straightTrail[labState.straightTrail.length - 1];
+      if (!last || labState.ballX - last.x >= 8) {
+        labState.straightTrail.push({ x: labState.ballX, y: labState.ballY });
+      }
+      if (dist >= endX - startX) {
+        labState.straightTrail.push({ x: endX, y: labState.ballY });
+        labState.running = false;
+        labState.completed = true;
+        labConclusionEl.innerHTML = MODE_META.straight.conclusionHtml;
+        labConclusionEl.classList.add('visible');
+        SoundFX.correct();
+      }
+    } else if (labState.mode === 'curve') {
+      const speed = 415; // px/s along arc
+      const dist = Math.min(pipeSamples.totalLen, labState.t * speed);
+      const pt = samplePipeByDist(dist);
+      labState.ballX = pt.x;
+      labState.ballY = pt.y;
+      labState.ballRot = dist / labState.ballR;
+
+      const last = labState.curveTrail[labState.curveTrail.length - 1];
+      if (!last || Math.hypot(pt.x - last.x, pt.y - last.y) >= 8) {
+        labState.curveTrail.push({ x: pt.x, y: pt.y });
+      }
+      if (dist >= pipeSamples.totalLen) {
+        labState.curveTrail.push({ x: pt.x, y: pt.y });
+        labState.running = false;
+        labState.completed = true;
+        labConclusionEl.innerHTML = MODE_META.curve.conclusionHtml;
+        labConclusionEl.classList.add('visible');
+        SoundFX.correct();
+      }
+    } else {
+      // Mode 3: Compound motion (Roll straight on desk -> drop off edge in parabola)
+      const startX = 166;
+      const edgeX = 636;
+      const tableY = 338;
+      const floorY = 744;
+      const r = labState.ballR;
+      const tableBallY = tableY - r;
+      const floorBallY = floorY - r;
+      const vx = THRUST_CONFIG[labState.thrust].vx;
+      const g = 740;
+
+      const tEdge = (edgeX - startX) / vx;
+      const tAirTotal = Math.sqrt((2 * (floorBallY - tableBallY)) / g);
+
+      if (labState.t <= tEdge) {
+        const dist = labState.t * vx;
+        labState.ballX = startX + dist;
+        labState.ballY = tableBallY;
+        labState.ballRot = dist / r;
+        const last = labState.straightTrail[labState.straightTrail.length - 1];
+        if (!last || labState.ballX - last.x >= 8) {
+          labState.straightTrail.push({ x: labState.ballX, y: labState.ballY });
+        }
+      } else {
+        if (!labState.crossedEdge) {
+          labState.crossedEdge = true;
+          labState.edgeFlash = 1.0;
+          labState.straightTrail.push({ x: edgeX, y: tableBallY });
+          labState.curveTrail.push({ x: edgeX, y: tableBallY });
+          SoundFX.edgeSwitch();
+        }
+        const tAir = labState.t - tEdge;
+        if (tAir < tAirTotal) {
+          labState.ballX = edgeX + vx * tAir;
+          labState.ballY = tableBallY + 0.5 * g * tAir * tAir;
+          labState.ballRot = ((edgeX - startX) + vx * tAir) / r;
+          const last = labState.curveTrail[labState.curveTrail.length - 1];
+          if (!last || Math.hypot(labState.ballX - last.x, labState.ballY - last.y) >= 8) {
+            labState.curveTrail.push({ x: labState.ballX, y: labState.ballY });
+          }
+        } else {
+          if (!labState.landed) {
+            labState.landed = true;
+            labState.landX = edgeX + vx * tAirTotal;
+            labState.curveTrail.push({ x: labState.landX, y: floorBallY });
+            SoundFX.bounce();
+          }
+          // Gentle settling micro-bounce (0.42s) then freeze cleanly clear of landing arrow
+          const tSettle = tAir - tAirTotal;
+          const settleDur = 0.42;
+          if (tSettle < settleDur) {
+            const p = tSettle / settleDur;
+            labState.ballX = labState.landX + p * 44;
+            labState.ballY = floorBallY - Math.sin(p * Math.PI) * 22 * (1 - p * 0.4);
+            labState.ballRot += scaleDt * 5.2;
+          } else {
+            labState.ballX = labState.landX + 44;
+            labState.ballY = floorBallY;
+            labState.running = false;
+            labState.completed = true;
+            labConclusionEl.innerHTML = MODE_META.compound.conclusionHtml;
+            labConclusionEl.classList.add('visible');
+          }
+        }
+      }
+    }
+  }
+
+  function renderLab() {
+    const ctx = labCtx;
+    drawGridBg(ctx, LAB_W, LAB_H, 40);
+
+    if (labState.mode === 'straight') {
+      // Wooden tabletop band
+      const deskY = 544;
+      ctx.fillStyle = '#EBD3B4';
+      ctx.fillRect(72, deskY, LAB_W - 144, 28);
+      ctx.fillStyle = '#D5B289';
+      ctx.fillRect(72, deskY + 24, LAB_W - 144, 14);
+      ctx.strokeStyle = '#B88D5E';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(72, deskY, LAB_W - 144, 38);
+
+      // Desk legs
+      ctx.fillStyle = '#C99F70';
+      ctx.fillRect(118, deskY + 38, 28, 220);
+      ctx.fillRect(LAB_W - 146, deskY + 38, 28, 220);
+
+      // Yellow school ruler resting cleanly above the path as a straight guide
+      const rulerX = 165;
+      const rulerY = 398;
+      const rulerW = 1020;
+      const rulerH = 68;
+      ctx.save();
+      ctx.fillStyle = '#FFE45E';
+      ctx.strokeStyle = '#C98A06';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.roundRect(rulerX, rulerY, rulerW, rulerH, 10);
+      ctx.fill();
+      ctx.stroke();
+
+      // Ruler tick marks (0 to 50 cm)
+      ctx.strokeStyle = '#925F04';
+      ctx.fillStyle = '#784A03';
+      ctx.font = '700 16px "Microsoft YaHei", sans-serif';
+      ctx.textAlign = 'center';
+      for (let i = 0; i <= 50; i++) {
+        const tx = rulerX + 20 + i * 19.6;
+        const major = i % 5 === 0;
+        ctx.lineWidth = major ? 2.5 : 1.5;
+        ctx.beginPath();
+        ctx.moveTo(tx, rulerY + rulerH);
+        ctx.lineTo(tx, rulerY + rulerH - (major ? 22 : 12));
+        ctx.stroke();
+        if (i % 10 === 0) {
+          ctx.fillText(`${i}cm`, tx, rulerY + 28);
+        }
+      }
+      ctx.restore();
+
+      // Label above ruler
+      drawPillLabel(ctx, '塑料直尺（直线参照物）', rulerX + rulerW / 2, rulerY - 34, '#0E2A47');
+
+      // Gentle pusher spring at left
+      const pushShift = labState.pushAnim * 26;
+      ctx.save();
+      ctx.fillStyle = '#1D6BFF';
+      ctx.beginPath();
+      ctx.roundRect(118 + pushShift, 496, 52, 40, 12);
+      ctx.fill();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '800 18px "Microsoft YaHei", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('推', 144 + pushShift, 517);
+      ctx.restore();
+
+      // Start marker
+      ctx.fillStyle = '#5B7C9F';
+      ctx.font = '700 18px "Microsoft YaHei", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('起点', 215, deskY + 66);
+      ctx.fillText('终点', 1145, deskY + 66);
+
+      // Draw straight blue dashed trail (inset arrow cleanly behind ball so tip is always visible)
+      drawDashedTrajectory(ctx, labState.straightTrail, '#1D6BFF', true, 9, labState.ballR + 18);
+
+      // Draw ball
+      drawGlossyBall(ctx, labState.ballX, labState.ballY, labState.ballR, labState.ballRot, '#2563EB');
+
+      if (labState.straightTrail.length > 6) {
+        drawPillLabel(ctx, '笔直向前 · 直线运动', 680, 626, '#1D6BFF');
+      }
+    } else if (labState.mode === 'curve') {
+      // Transparent curved acrylic pipe (outer shadow + glass body + bright highlight)
+      ctx.save();
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      const drawPipePath = () => {
+        ctx.beginPath();
+        ctx.moveTo(pipeSamples[0].x, pipeSamples[0].y);
+        for (let i = 1; i < pipeSamples.length; i += 2) {
+          ctx.lineTo(pipeSamples[i].x, pipeSamples[i].y);
+        }
+        const last = pipeSamples[pipeSamples.length - 1];
+        ctx.lineTo(last.x, last.y);
+      };
+
+      // Soft table shadow under pipe
+      ctx.save();
+      ctx.translate(0, 14);
+      ctx.strokeStyle = 'rgba(14, 42, 71, 0.11)';
+      ctx.lineWidth = 82;
+      drawPipePath();
+      ctx.stroke();
+      ctx.restore();
+
+      // Outer glass rim
+      ctx.strokeStyle = '#7FB6EA';
+      ctx.lineWidth = 84;
+      drawPipePath();
+      ctx.stroke();
+
+      // Translucent interior bore
+      ctx.strokeStyle = 'rgba(229, 244, 255, 0.92)';
+      ctx.lineWidth = 72;
+      drawPipePath();
+      ctx.stroke();
+
+      // Upper glossy specular highlight inside tube
+      ctx.save();
+      ctx.translate(0, -18);
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.72)';
+      ctx.lineWidth = 10;
+      drawPipePath();
+      ctx.stroke();
+      ctx.restore();
+      ctx.restore();
+
+      // Turn-point glowing indicators
+      const bendPts = [samplePipeByDist(pipeSamples.totalLen * 0.34), samplePipeByDist(pipeSamples.totalLen * 0.72)];
+      bendPts.forEach((bp) => {
+        if (labState.curveTrail.length > 10) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(bp.x, bp.y, 44, 0, Math.PI * 2);
+          ctx.strokeStyle = 'rgba(255, 138, 30, 0.35)';
+          ctx.lineWidth = 3;
+          ctx.setLineDash([6, 6]);
+          ctx.stroke();
+          ctx.restore();
+        }
+      });
+
+      // Pipe entrance & exit collars
+      drawPillLabel(ctx, '透明弯道入口', 175, 212, '#0E2A47');
+      drawPillLabel(ctx, '透明弯道出口', 1175, 316, '#0E2A47');
+
+      // Orange dashed trajectory (inset arrow cleanly behind ball)
+      drawDashedTrajectory(ctx, labState.curveTrail, '#FF8A1E', true, 9, labState.ballR + 18);
+
+      // Ball
+      drawGlossyBall(ctx, labState.ballX, labState.ballY, labState.ballR, labState.ballRot, '#FF8A1E');
+
+      if (labState.curveTrail.length > 12) {
+        drawPillLabel(ctx, '方向不断改变 · 曲线运动', 705, 692, '#FF8A1E');
+      }
+    } else {
+      // Mode 3: Compound Motion (Desk -> Edge -> Floor Landing Pad)
+      const edgeX = 636;
+      const tableY = 338;
+      const floorY = 744;
+
+      // Classroom floor line & landing mat
+      ctx.fillStyle = '#DCEBFA';
+      ctx.fillRect(0, floorY, LAB_W, LAB_H - floorY);
+      ctx.strokeStyle = '#9BC2E9';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(0, floorY);
+      ctx.lineTo(LAB_W, floorY);
+      ctx.stroke();
+
+      // Soft measuring mat on floor
+      ctx.fillStyle = '#FFFFFF';
+      ctx.strokeStyle = '#8FBCE8';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(edgeX + 24, floorY - 6, 640, 26, 8);
+      ctx.fill();
+      ctx.stroke();
+
+      // Distance scale ticks along landing mat
+      ctx.fillStyle = '#4A6583';
+      ctx.font = '700 15px "Microsoft YaHei", sans-serif';
+      ctx.textAlign = 'center';
+      for (let d = 0; d <= 60; d += 10) {
+        const mx = edgeX + 44 + d * 10;
+        ctx.beginPath();
+        ctx.moveTo(mx, floorY - 6);
+        ctx.lineTo(mx, floorY + 8);
+        ctx.strokeStyle = '#73A2D4';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.fillText(`${d}cm`, mx, floorY + 38);
+      }
+
+      // Sturdy Wooden Lab Desk
+      ctx.fillStyle = '#E8CCA6';
+      ctx.beginPath();
+      ctx.roundRect(60, tableY, edgeX - 60, 28, [8, 8, 2, 2]);
+      ctx.fill();
+      ctx.fillStyle = '#CE9E68';
+      ctx.fillRect(60, tableY + 24, edgeX - 60, 14);
+      ctx.strokeStyle = '#A87946';
+      ctx.lineWidth = 2.5;
+      ctx.strokeRect(60, tableY, edgeX - 60, 38);
+
+      // Desk Legs & Crossbar
+      ctx.fillStyle = '#C2915C';
+      ctx.fillRect(96, tableY + 38, 30, floorY - (tableY + 38));
+      ctx.fillRect(edgeX - 58, tableY + 38, 30, floorY - (tableY + 38));
+      ctx.fillStyle = '#D5AA7A';
+      ctx.fillRect(126, tableY + 140, edgeX - 184, 20);
+
+      // Desk label
+      ctx.fillStyle = '#7A542A';
+      ctx.font = '800 21px "Microsoft YaHei", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('水平实验桌面', 348, tableY + 102);
+
+      // Vertical dashed guide at table edge
+      ctx.save();
+      ctx.setLineDash([8, 8]);
+      ctx.strokeStyle = labState.crossedEdge ? 'rgba(255, 138, 30, 0.7)' : 'rgba(14, 42, 71, 0.25)';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(edgeX, 190);
+      ctx.lineTo(edgeX, floorY);
+      ctx.stroke();
+      ctx.restore();
+
+      ctx.fillStyle = labState.crossedEdge ? '#D97706' : '#5E7A99';
+      ctx.font = '800 18px "Microsoft YaHei", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('桌面边缘（轨迹转折点）', edgeX, 174);
+
+      // Spring Launcher on left of table
+      const gauge = THRUST_CONFIG[labState.thrust].gauge;
+      const springX = 86 + labState.pushAnim * 28;
+      ctx.save();
+      // Launcher base
+      ctx.fillStyle = '#0E2A47';
+      ctx.beginPath();
+      ctx.roundRect(72, tableY - 58, 36, 58, 8);
+      ctx.fill();
+      // Coiled spring
+      ctx.strokeStyle = labState.thrust === 3 ? '#FF8A1E' : '#1D6BFF';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      const coilW = 42 - gauge * 14 + labState.pushAnim * 26;
+      ctx.moveTo(106, tableY - 28);
+      for (let i = 1; i <= 5; i++) {
+        ctx.lineTo(106 + (coilW * i) / 6, tableY - 28 + (i % 2 === 0 ? 11 : -11));
+      }
+      ctx.lineTo(106 + coilW, tableY - 28);
+      ctx.stroke();
+      // Pusher head
+      ctx.fillStyle = labState.thrust === 3 ? '#FF8A1E' : '#1D6BFF';
+      ctx.beginPath();
+      ctx.roundRect(106 + coilW - 2, tableY - 46, 16, 36, 6);
+      ctx.fill();
+      ctx.restore();
+
+      // Subtle preview hint if not launched yet
+      if (!labState.running && labState.straightTrail.length === 0) {
+        drawPillLabel(ctx, `当前设置：${THRUST_CONFIG[labState.thrust].label}，点击右侧「发射小球」开始实验`, 720, 240, 'rgba(14, 42, 71, 0.84)');
+      }
+
+      // Draw blue straight trajectory on desk
+      drawDashedTrajectory(ctx, labState.straightTrail, '#1D6BFF', true, 9, labState.crossedEdge ? 14 : labState.ballR + 16);
+
+      // Draw orange curved trajectory off desk
+      drawDashedTrajectory(ctx, labState.curveTrail, '#FF8A1E', true, 9, labState.landed ? 12 : labState.ballR + 16);
+
+      // Edge transition flash ring
+      if (labState.crossedEdge) {
+        ctx.save();
+        const pulseR = 14 + (1 - labState.edgeFlash) * 26;
+        ctx.beginPath();
+        ctx.arc(edgeX, tableY - labState.ballR, 11, 0, Math.PI * 2);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fill();
+        ctx.strokeStyle = '#FF8A1E';
+        ctx.lineWidth = 4;
+        ctx.stroke();
+
+        if (labState.edgeFlash > 0) {
+          ctx.beginPath();
+          ctx.arc(edgeX, tableY - labState.ballR, pulseR, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(255, 138, 30, ${labState.edgeFlash * 0.75})`;
+          ctx.lineWidth = 4;
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      // Phase callout pills
+      if (labState.straightTrail.length > 8) {
+        drawPillLabel(ctx, '桌面上：直线运动', 380, 242, '#1D6BFF');
+      }
+      if (labState.curveTrail.length > 8) {
+        const midIdx = Math.min(labState.curveTrail.length - 1, Math.floor(labState.curveTrail.length * 0.45));
+        const midPt = labState.curveTrail[midIdx];
+        const labelX = Math.min(1150, Math.max(820, midPt.x + 150));
+        const labelY = Math.max(330, Math.min(540, midPt.y - 40));
+        drawPillLabel(ctx, '离开桌面：曲线运动', labelX, labelY, '#FF8A1E');
+      }
+
+      // Landing marker flag
+      if (labState.landed) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(labState.landX, floorY - 2, 8, 0, Math.PI * 2);
+        ctx.fillStyle = '#FF8A1E';
+        ctx.fill();
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = 3;
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Ball (shifts hue subtly or stays crisp blue-white striped marble)
+      const ballColor = labState.crossedEdge ? '#FF8A1E' : '#2563EB';
+      drawGlossyBall(ctx, labState.ballX, labState.ballY, labState.ballR, labState.ballRot, ballColor);
+    }
+  }
+
+  /* =========================================================
+     6. MODULE 2: MOTION CLASSIFICATION CHALLENGE
+     ========================================================= */
+  const SORT_CARDS = [
+    {
+      id: 'track',
+      title: '操场弯道跑步',
+      answer: 'curve',
+      correctMsg: '答对啦！小朋友沿着操场弯道不断改变前进方向，路线是弯的，属于曲线运动。',
+      hintMsg: '再想想，在操场弯道上跑步时，路线一直都是直的吗？身体是不是在拐弯呢？',
+      svg: `<svg viewBox="0 0 220 140" fill="none">
+        <rect width="220" height="140" rx="14" fill="#E8F6E9"/>
+        <path d="M24 134 C 24 44, 108 18, 206 32" stroke="#D4654B" stroke-width="52" stroke-linecap="round"/>
+        <path d="M24 134 C 24 44, 108 18, 206 32" stroke="#FFFFFF" stroke-width="2.5" stroke-dasharray="8 8"/>
+        <path d="M40 134 C 40 58, 114 34, 204 46" stroke="#FFFFFF" stroke-width="2" opacity="0.7"/>
+        <circle cx="114" cy="40" r="13" fill="#FDE047" stroke="#0E2A47" stroke-width="2.5"/>
+        <circle cx="118" cy="38" r="2.2" fill="#0E2A47"/>
+        <path d="M104 54 L 122 54 L 126 74 L 106 74 Z" rx="6" fill="#2563EB"/>
+        <path d="M108 74 L 96 92 M 120 74 L 134 86" stroke="#0E2A47" stroke-width="5" stroke-linecap="round"/>
+        <path d="M104 58 L 92 66 M 122 58 L 136 52" stroke="#FBBF24" stroke-width="4.5" stroke-linecap="round"/>
+      </svg>`
+    },
+    {
+      id: 'elevator',
+      title: '电梯上下',
+      answer: 'straight',
+      correctMsg: '答对啦！电梯沿着笔直的竖直轨道直上直下，轨迹笔直不拐弯，属于直线运动。',
+      hintMsg: '再想想，大楼里的电梯顺着竖直井道运行，它的路线会拐弯吗？',
+      svg: `<svg viewBox="0 0 220 140" fill="none">
+        <rect width="220" height="140" rx="14" fill="#EAF4FF"/>
+        <rect x="64" y="10" width="92" height="122" rx="10" fill="#CBDFF5" stroke="#5E87B5" stroke-width="3"/>
+        <line x1="110" y1="12" x2="110" y2="46" stroke="#64748B" stroke-width="3"/>
+        <rect x="78" y="44" width="64" height="68" rx="10" fill="#FFFFFF" stroke="#0E2A47" stroke-width="3"/>
+        <rect x="86" y="52" width="48" height="36" rx="6" fill="#BAE6FD"/>
+        <circle cx="103" cy="67" r="6" fill="#F59E0B"/>
+        <circle cx="119" cy="69" r="5.5" fill="#EC4899"/>
+        <rect x="166" y="46" width="24" height="44" rx="8" fill="#0E2A47"/>
+        <polygon points="178,54 172,63 184,63" fill="#4ADE80"/>
+        <polygon points="178,82 172,73 184,73" fill="#94A3B8"/>
+      </svg>`
+    },
+    {
+      id: 'rocket',
+      title: '中国火箭升空入轨',
+      answer: 'compound',
+      correctMsg: '答对啦！中国火箭先笔直冲向云霄，到达高空后再优雅转弯划弧入轨，先直后弯是复合运动！',
+      hintMsg: '提示：回想一下火箭发射全过程，它是先笔直冲上去，到高空后还要转弯入轨哦！',
+      svg: `<svg viewBox="0 0 220 140" fill="none">
+        <defs>
+          <linearGradient id="skyRkt" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1E4D8C"/>
+            <stop offset="65%" stop-color="#5AAEF5"/>
+            <stop offset="100%" stop-color="#DFF2FF"/>
+          </linearGradient>
+        </defs>
+        <rect width="220" height="140" rx="14" fill="url(#skyRkt)"/>
+        <circle cx="42" cy="28" r="2.5" fill="#FEF08A"/>
+        <circle cx="182" cy="24" r="3" fill="#FEF08A"/>
+        <circle cx="164" cy="46" r="2" fill="#FFFFFF"/>
+        <path d="M56 128 L 56 80 Q 58 46, 134 38" stroke="#FFFFFF" stroke-width="3.5" stroke-dasharray="6 5" opacity="0.88" fill="none"/>
+        <g transform="translate(132 38) rotate(68)">
+          <path d="M0 -24 C 9 -12, 10 8, 9 20 L -9 20 C -10 8, -9 -12, 0 -24 Z" fill="#FFFFFF" stroke="#0E2A47" stroke-width="2"/>
+          <path d="M0 -24 C 4 -17, 6 -11, 7 -7 L -7 -7 C -6 -11, -4 -17, 0 -24 Z" fill="#DC2626"/>
+          <rect x="-8" y="4" width="16" height="5" fill="#DC2626"/>
+          <polygon points="-9,12 -16,22 -9,20" fill="#DC2626"/>
+          <polygon points="9,12 16,22 9,20" fill="#DC2626"/>
+          <path d="M-5 20 Q 0 36 5 20 Z" fill="#F97316"/>
+        </g>
+        <rect x="44" y="122" width="24" height="10" rx="3" fill="#94A3B8"/>
+      </svg>`
+    },
+    {
+      id: 'beanbag',
+      title: '抛出的沙包',
+      answer: 'curve',
+      correctMsg: '答对啦！沙包被抛到空中后划出一道弯弯的弧线落下来，轨迹弯曲，属于曲线运动。',
+      hintMsg: '想想课间丢沙包的游戏：沙包飞到空中再往下落，走的是直直的线还是弯弯的弧线？',
+      svg: `<svg viewBox="0 0 220 140" fill="none">
+        <rect width="220" height="140" rx="14" fill="#E8F6FF"/>
+        <rect y="106" width="220" height="34" fill="#86EFAC"/>
+        <path d="M36 96 Q 112 14, 184 96" stroke="#FFFFFF" stroke-width="4" stroke-dasharray="7 6" fill="none"/>
+        <g transform="translate(114 44) rotate(-18)">
+          <rect x="-18" y="-14" width="36" height="28" rx="7" fill="#F97316" stroke="#0E2A47" stroke-width="2.5"/>
+          <line x1="-16" y1="0" x2="16" y2="0" stroke="#FDE047" stroke-width="3.5"/>
+          <line x1="0" y1="-12" x2="0" y2="12" stroke="#FDE047" stroke-width="3.5"/>
+        </g>
+        <circle cx="34" cy="96" r="10" fill="#FDBA74" stroke="#0E2A47" stroke-width="2"/>
+      </svg>`
+    },
+    {
+      id: 'hsr',
+      title: '复兴号高铁笔直疾驰',
+      answer: 'straight',
+      correctMsg: '答对啦！复兴号高铁沿着笔直的高架铁路飞驰前进，路线是一条直线，属于直线运动。',
+      hintMsg: '再仔细读一读卡片名字哦，“笔直疾驰”说明它的路线一直在拐弯还是笔直向前呢？',
+      svg: `<svg viewBox="0 0 220 140" fill="none">
+        <rect width="220" height="140" rx="14" fill="#DFF2FF"/>
+        <rect x="0" y="96" width="220" height="16" fill="#CBD5E1"/>
+        <rect x="34" y="112" width="16" height="28" fill="#94A3B8"/>
+        <rect x="114" y="112" width="16" height="28" fill="#94A3B8"/>
+        <rect x="184" y="112" width="16" height="28" fill="#94A3B8"/>
+        <path d="M18 94 L 176 94 C 194 94, 206 86, 208 80 C 194 64, 174 58, 152 58 L 18 58 Z" fill="#FFFFFF" stroke="#0E2A47" stroke-width="2.5"/>
+        <path d="M18 82 L 198 82" stroke="#DC2626" stroke-width="5"/>
+        <path d="M162 64 L 188 74 L 162 74 Z" fill="#0E2A47"/>
+        <rect x="34" y="66" width="22" height="10" rx="3" fill="#38BDF8"/>
+        <rect x="66" y="66" width="22" height="10" rx="3" fill="#38BDF8"/>
+        <rect x="98" y="66" width="22" height="10" rx="3" fill="#38BDF8"/>
+        <rect x="130" y="66" width="22" height="10" rx="3" fill="#38BDF8"/>
+      </svg>`
+    },
+    {
+      id: 'coaster',
+      title: '过山车',
+      answer: 'compound',
+      correctMsg: '答对啦！过山车既有笔直加速的直轨道，又有高低起伏和转弯的弯道，属于复合运动！',
+      hintMsg: '想一想游乐场的过山车：它出发时有一段笔直轨道，接着冲上弯弯的高低轨道，是不是两种路线都有？',
+      svg: `<svg viewBox="0 0 220 140" fill="none">
+        <rect width="220" height="140" rx="14" fill="#EAF6FF"/>
+        <line x1="34" y1="98" x2="34" y2="138" stroke="#94A3B8" stroke-width="4"/>
+        <line x1="112" y1="42" x2="112" y2="138" stroke="#94A3B8" stroke-width="4"/>
+        <line x1="176" y1="98" x2="176" y2="138" stroke="#94A3B8" stroke-width="4"/>
+        <path d="M12 98 L 62 98 C 86 98, 92 40, 118 40 C 144 40, 150 100, 178 100 C 194 100, 202 82, 210 74" stroke="#0E2A47" stroke-width="6" stroke-linecap="round" fill="none"/>
+        <g transform="translate(116 32)">
+          <rect x="-18" y="-8" width="36" height="16" rx="6" fill="#EF4444" stroke="#0E2A47" stroke-width="2"/>
+          <circle cx="-6" cy="-10" r="5" fill="#FDE047"/>
+          <circle cx="7" cy="-10" r="5" fill="#60A5FA"/>
+        </g>
+        <g transform="translate(36 88)">
+          <rect x="-14" y="-7" width="28" height="14" rx="5" fill="#3B82F6" stroke="#0E2A47" stroke-width="2"/>
+        </g>
+      </svg>`
+    }
+  ];
+
+  const cardsTrayEl = document.getElementById('cardsTray');
+  const sortFeedbackEl = document.getElementById('sortFeedback');
+  const sortFbIcon = document.getElementById('sortFbIcon');
+  const sortFbText = document.getElementById('sortFbText');
+  const progressLabel = document.getElementById('progressLabel');
+  const progressSegs = document.querySelectorAll('.progress-seg');
+  const bucketEls = document.querySelectorAll('.bucket');
+  const victoryOverlay = document.getElementById('victoryOverlay');
+  const confettiCanvas = document.getElementById('confettiCanvas');
+  const confettiCtx = confettiCanvas.getContext('2d');
+
+  let selectedCardId = null;
+  let placedCardIds = new Set();
+  let dragSession = null;
+  let confettiParticles = [];
+
+  function setSortFeedback(kind, icon, text) {
+    sortFeedbackEl.classList.remove('fb-success', 'fb-warn');
+    if (kind === 'success') sortFeedbackEl.classList.add('fb-success');
+    if (kind === 'warn') sortFeedbackEl.classList.add('fb-warn');
+    sortFbIcon.textContent = icon;
+    sortFbText.textContent = text;
+  }
+
+  function updateSortProgress() {
+    const n = placedCardIds.size;
+    progressLabel.textContent = `进度 ${n} / ${SORT_CARDS.length}`;
+    progressSegs.forEach((seg, i) => seg.classList.toggle('filled', i < n));
+  }
+
+  function selectCard(cardId) {
+    if (placedCardIds.has(cardId)) return;
+    if (selectedCardId === cardId) {
+      selectedCardId = null;
+      document.querySelectorAll('.motion-card').forEach((c) => c.classList.remove('selected'));
+      bucketEls.forEach((b) => b.classList.remove('selectable-hover'));
+      setSortFeedback('info', '💡', '已取消选中。可以拖动任意卡片，或先点卡片再点上方分类框！');
+      return;
+    }
+    selectedCardId = cardId;
+    document.querySelectorAll('.motion-card').forEach((c) => {
+      c.classList.toggle('selected', c.dataset.cardId === cardId);
+    });
+    bucketEls.forEach((b) => b.classList.add('selectable-hover'));
+    const card = SORT_CARDS.find((c) => c.id === cardId);
+    setSortFeedback('info', '👆', `已选中「${card.title}」，请点击上方的【直线运动】【曲线运动】或【复合运动】框把它送回家！`);
+    SoundFX.click();
+  }
+
+  function animateFlyToBucket(sourceRect, bucketEl, card, baseW = 268, baseH = 274) {
+    const bRect = bucketEl.getBoundingClientRect();
+    const ghost = document.createElement('div');
+    ghost.className = 'drag-ghost';
+    ghost.innerHTML = `<div class="motion-card-art">${card.svg}</div><div class="motion-card-title">${card.title}</div>`;
+    const sx = sourceRect.left + sourceRect.width / 2;
+    const sy = sourceRect.top + sourceRect.height / 2;
+    const tx = bRect.left + bRect.width / 2;
+    const ty = bRect.top + bRect.height / 2;
+    ghost.style.width = `${baseW}px`;
+    ghost.style.height = `${baseH}px`;
+    ghost.style.left = `${sx - baseW / 2}px`;
+    ghost.style.top = `${sy - baseH / 2}px`;
+    ghost.style.transform = `translate(0px, 0px) scale(${stageScale})`;
+    ghost.style.transition = 'transform 260ms cubic-bezier(0.22, 1, 0.36, 1), opacity 260ms cubic-bezier(0.22, 1, 0.36, 1)';
+    document.body.appendChild(ghost);
+
+    const dx = tx - sx;
+    const dy = ty - sy;
+
+    requestAnimationFrame(() => {
+      ghost.style.transform = `translate(${dx}px, ${dy}px) scale(${stageScale * 0.55})`;
+      ghost.style.opacity = '0.15';
+    });
+    setTimeout(() => ghost.remove(), 280);
+  }
+
+  function attemptPlaceCard(cardId, bucketType, fromRect = null) {
+    const card = SORT_CARDS.find((c) => c.id === cardId);
+    if (!card || placedCardIds.has(cardId)) return;
+
+    const cardEl = document.querySelector(`.motion-card[data-card-id="${cardId}"]`);
+    const bucketEl = document.getElementById(`bucket-${bucketType}`);
+    const bodyEl = document.getElementById(`bucket-body-${bucketType}`);
+
+    if (card.answer === bucketType) {
+      placedCardIds.add(cardId);
+      selectedCardId = null;
+      bucketEls.forEach((b) => b.classList.remove('selectable-hover', 'drag-hover'));
+
+      if (cardEl) {
+        const rect = fromRect || cardEl.getBoundingClientRect();
+        animateFlyToBucket(rect, bucketEl, card, cardEl.offsetWidth || 268, cardEl.offsetHeight || 274);
+        cardEl.classList.remove('selected');
+        cardEl.classList.add('placed');
+      }
+
+      // Flash green and insert chip
+      bucketEl.classList.add('flash-success');
+      setTimeout(() => bucketEl.classList.remove('flash-success'), 580);
+
+      bodyEl.classList.add('has-items');
+      const chip = document.createElement('div');
+      chip.className = 'placed-chip';
+      chip.innerHTML = `${card.svg}<div class="placed-chip-label">✓ ${card.title}</div>`;
+      bodyEl.appendChild(chip);
+
+      setSortFeedback('success', '🎉', card.correctMsg);
+      updateSortProgress();
+      SoundFX.correct();
+
+      if (placedCardIds.size === SORT_CARDS.length) {
+        setTimeout(showVictory, 520);
+      }
+    } else {
+      // Gentle shake + guiding hint without revealing answer
+      if (cardEl) {
+        cardEl.classList.remove('shake');
+        void cardEl.offsetWidth;
+        cardEl.classList.add('shake');
+      }
+      setSortFeedback('warn', '🤔', card.hintMsg);
+      SoundFX.wrong();
+    }
+  }
+
+  function buildSortCards() {
+    cardsTrayEl.innerHTML = '';
+    SORT_CARDS.forEach((card) => {
+      const el = document.createElement('div');
+      el.className = 'motion-card';
+      el.dataset.cardId = card.id;
+      el.setAttribute('role', 'button');
+      el.setAttribute('tabindex', '0');
+      el.setAttribute('aria-label', `${card.title}，可拖动或点击分类`);
+      el.innerHTML = `
+        <div class="motion-card-art">${card.svg}</div>
+        <div class="motion-card-title">${card.title}</div>
+        <div class="motion-card-hint">拖动或点击分类</div>
+      `;
+
+      // Unified Pointer Events for mouse drag, touch whiteboard drag, and click-to-select
+      el.addEventListener('pointerdown', (e) => {
+        if (placedCardIds.has(card.id)) return;
+        if (e.button !== 0 && e.pointerType === 'mouse') return;
+        e.preventDefault();
+        el.setPointerCapture(e.pointerId);
+        const rect = el.getBoundingClientRect();
+        dragSession = {
+          cardId: card.id,
+          card,
+          el,
+          pointerId: e.pointerId,
+          startX: e.clientX,
+          startY: e.clientY,
+          offsetX: e.clientX - rect.left,
+          offsetY: e.clientY - rect.top,
+          width: rect.width,
+          height: rect.height,
+          baseW: el.offsetWidth || 268,
+          baseH: el.offsetHeight || 274,
+          isDragging: false,
+          ghost: null
+        };
+      });
+
+      el.addEventListener('pointermove', (e) => {
+        if (!dragSession || dragSession.pointerId !== e.pointerId) return;
+        const dist = Math.hypot(e.clientX - dragSession.startX, e.clientY - dragSession.startY);
+        if (!dragSession.isDragging && dist >= 8) {
+          dragSession.isDragging = true;
+          el.classList.add('dragging-source');
+          const ghost = document.createElement('div');
+          ghost.className = 'drag-ghost';
+          ghost.style.width = `${dragSession.baseW}px`;
+          ghost.style.height = `${dragSession.baseH}px`;
+          ghost.innerHTML = `
+            <div class="motion-card-art">${card.svg}</div>
+            <div class="motion-card-title">${card.title}</div>
+            <div class="motion-card-hint">松手放入对应框</div>
+          `;
+          document.body.appendChild(ghost);
+          dragSession.ghost = ghost;
+        }
+
+        if (dragSession.isDragging && dragSession.ghost) {
+          const cx = (e.clientX - dragSession.offsetX) + dragSession.width / 2;
+          const cy = (e.clientY - dragSession.offsetY) + dragSession.height / 2;
+          dragSession.ghost.style.left = `${cx - dragSession.baseW / 2}px`;
+          dragSession.ghost.style.top = `${cy - dragSession.baseH / 2}px`;
+          dragSession.ghost.style.transform = `scale(${stageScale * 1.04}) rotate(-2deg)`;
+
+          // Highlight hovered bucket
+          bucketEls.forEach((b) => {
+            const br = b.getBoundingClientRect();
+            const over = e.clientX >= br.left && e.clientX <= br.right && e.clientY >= br.top && e.clientY <= br.bottom;
+            b.classList.toggle('drag-hover', over);
+          });
+        }
+      });
+
+      const finishPointer = (e) => {
+        if (!dragSession || dragSession.pointerId !== e.pointerId) return;
+        const sess = dragSession;
+        dragSession = null;
+        try { el.releasePointerCapture(e.pointerId); } catch (_) {}
+
+        if (sess.isDragging) {
+          el.classList.remove('dragging-source');
+          let ghostRect = null;
+          if (sess.ghost) {
+            ghostRect = sess.ghost.getBoundingClientRect();
+            sess.ghost.remove();
+          }
+          let targetBucket = null;
+          bucketEls.forEach((b) => {
+            b.classList.remove('drag-hover');
+            const br = b.getBoundingClientRect();
+            if (e.clientX >= br.left && e.clientX <= br.right && e.clientY >= br.top && e.clientY <= br.bottom) {
+              targetBucket = b.dataset.type;
+            }
+          });
+          if (targetBucket) {
+            attemptPlaceCard(sess.cardId, targetBucket, ghostRect);
+          }
+        } else {
+          // Click to select
+          selectCard(sess.cardId);
+        }
+      };
+
+      el.addEventListener('pointerup', finishPointer);
+      el.addEventListener('pointercancel', finishPointer);
+
+      // Keyboard accessibility
+      el.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          selectCard(card.id);
+        }
+      });
+
+      cardsTrayEl.appendChild(el);
+    });
+  }
+
+  bucketEls.forEach((b) => {
+    b.addEventListener('click', () => {
+      if (!selectedCardId) {
+        setSortFeedback('info', '👆', '请先点击下方一张运动卡片选中它，或者直接把卡片拖进这里哦！');
+        SoundFX.click();
+        return;
+      }
+      attemptPlaceCard(selectedCardId, b.dataset.type);
+    });
+    b.addEventListener('keydown', (e) => {
+      if ((e.key === 'Enter' || e.key === ' ') && selectedCardId) {
+        e.preventDefault();
+        attemptPlaceCard(selectedCardId, b.dataset.type);
+      }
+    });
+  });
+
+  function spawnConfetti() {
+    confettiParticles = [];
+    const colors = ['#1D6BFF', '#FF8A1E', '#FACC15', '#22C55E', '#EC4899', '#38BDF8', '#A855F7'];
+    for (let i = 0; i < 160; i++) {
+      // Half burst outward around the modal immediately, half rain from top for festive screen presence
+      const burst = i < 90;
+      const angle = (Math.PI * 2 * i) / 90 + (Math.random() - 0.5) * 0.25;
+      const speed = 220 + Math.random() * 340;
+      confettiParticles.push({
+        x: burst ? 960 + Math.cos(angle) * (160 + Math.random() * 240) : Math.random() * 1920,
+        y: burst ? 480 + Math.sin(angle) * (110 + Math.random() * 170) : Math.random() * 480 - 60,
+        vx: burst ? Math.cos(angle) * speed * 0.42 : (Math.random() - 0.5) * 150,
+        vy: burst ? Math.sin(angle) * speed * 0.25 + 140 : 170 + Math.random() * 210,
+        size: 11 + Math.random() * 11,
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 9,
+        color: colors[i % colors.length]
+      });
+    }
+  }
+
+  function showVictory() {
+    victoryOverlay.classList.add('visible');
+    spawnConfetti();
+    SoundFX.victory();
+  }
+
+  function resetSortGame() {
+    placedCardIds.clear();
+    selectedCardId = null;
+    victoryOverlay.classList.remove('visible');
+    confettiParticles = [];
+    ['straight', 'curve', 'compound'].forEach((type) => {
+      const body = document.getElementById(`bucket-body-${type}`);
+      body.classList.remove('has-items');
+      const placeholder = body.querySelector('.bucket-placeholder');
+      body.innerHTML = '';
+      if (placeholder) body.appendChild(placeholder);
+    });
+    bucketEls.forEach((b) => b.classList.remove('selectable-hover', 'drag-hover', 'flash-success'));
+    buildSortCards();
+    updateSortProgress();
+    setSortFeedback('info', '💡', '小提示：可以直接用鼠标拖动卡片放进框里，也可以先点击选中一张卡片，再点击上方对应的分类框！');
+  }
+
+  document.getElementById('sortResetBtn').addEventListener('click', () => {
+    resetSortGame();
+    SoundFX.click();
+  });
+  document.getElementById('victoryCloseBtn').addEventListener('click', () => {
+    victoryOverlay.classList.remove('visible');
+    SoundFX.click();
+  });
+  document.getElementById('victoryReplayBtn').addEventListener('click', () => {
+    resetSortGame();
+    SoundFX.click();
+  });
+  document.getElementById('victoryNextBtn').addEventListener('click', () => {
+    victoryOverlay.classList.remove('visible');
+    switchModule('detective');
+  });
+
+  /* =========================================================
+     7. MODULE 3: SCIENCE DETECTIVE (ROLLING != CURVE)
+     ========================================================= */
+  const detCanvas = document.getElementById('detCanvas');
+  const detCtx = detCanvas.getContext('2d');
+  const DET_W = 1848;
+  const DET_H = 452;
+
+  const detState = {
+    showTrace: true,
+    slowMo: false,
+    x: 200,
+    startX: 200,
+    endX: 1648,
+    ballR: 66,
+    tableY: 344,
+    rot: 0,
+    pauseTimer: 0,
+    answered: false
+  };
+
+  const detTraceToggle = document.getElementById('detTraceToggle');
+  const detTraceLabel = document.getElementById('detTraceLabel');
+  const detTraceText = document.getElementById('detTraceText');
+  const detSlowBtn = document.getElementById('detSlowBtn');
+  const detReplayBtn = document.getElementById('detReplayBtn');
+  const btnDetTrue = document.getElementById('btnDetTrue');
+  const btnDetFalse = document.getElementById('btnDetFalse');
+  const detTruthBubble = document.getElementById('detTruthBubble');
+  const truthVerdict = document.getElementById('truthVerdict');
+  const truthMain = document.getElementById('truthMain');
+
+  detTraceToggle.addEventListener('change', () => {
+    detState.showTrace = detTraceToggle.checked;
+    detTraceLabel.classList.toggle('off', !detState.showTrace);
+    detTraceText.textContent = detState.showTrace ? '显示球心轨迹线' : '已隐藏球心轨迹线';
+    SoundFX.click();
+  });
+
+  detSlowBtn.addEventListener('click', () => {
+    detState.slowMo = !detState.slowMo;
+    detSlowBtn.classList.toggle('slow-on', detState.slowMo);
+    detSlowBtn.setAttribute('aria-pressed', String(detState.slowMo));
+    SoundFX.click();
+  });
+
+  detReplayBtn.addEventListener('click', () => {
+    detState.x = detState.startX;
+    detState.rot = 0;
+    detState.pauseTimer = 0;
+    SoundFX.launch();
+  });
+
+  function handleDetectiveAnswer(isTruePicked) {
+    detState.answered = true;
+    btnDetTrue.classList.remove('picked-right', 'picked-wrong');
+    btnDetFalse.classList.remove('picked-right', 'picked-wrong');
+    detTruthBubble.classList.add('revealed');
+
+    if (!isTruePicked) {
+      // User picked "不对" -> Correct!
+      btnDetFalse.classList.add('picked-right');
+      truthVerdict.classList.remove('warn-verdict');
+      truthVerdict.textContent = '🎉 破案成功！你说得完全正确：不对哦！';
+      truthMain.textContent = '滚动是运动形式，直线还是曲线要看走过的路线形状。看上方小球：虽然它在不停自转滚动，但球心一直笔直向前走，所以它是直线运动！';
+      SoundFX.correct();
+    } else {
+      // User picked "对" -> Gentle misconception reveal
+      void btnDetTrue.offsetWidth;
+      btnDetTrue.classList.add('picked-wrong');
+      truthVerdict.classList.add('warn-verdict');
+      truthVerdict.textContent = '💡 差点被“转圈”骗到啦！正确答案是：不对哦！';
+      truthMain.textContent = '滚动是运动形式，直线还是曲线要看走过的路线形状。仔细盯住小球的球心：它正沿着笔直的蓝色虚线向前走，所以它其实是直线运动！';
+      SoundFX.wrong();
+    }
+  }
+
+  btnDetTrue.addEventListener('click', () => handleDetectiveAnswer(true));
+  btnDetFalse.addEventListener('click', () => handleDetectiveAnswer(false));
+
+  function updateDetective(dt) {
+    if (activeModule !== 'detective') return;
+    const scaleDt = dt * (detState.slowMo ? 0.5 : 1.0);
+    if (detState.pauseTimer > 0) {
+      detState.pauseTimer -= scaleDt;
+      if (detState.pauseTimer <= 0) {
+        detState.x = detState.startX;
+        detState.rot = 0;
+      }
+      return;
+    }
+
+    const speed = 260; // smooth classroom-readable rolling speed
+    detState.x += speed * scaleDt;
+    detState.rot = (detState.x - detState.startX) / detState.ballR;
+
+    if (detState.x >= detState.endX) {
+      detState.x = detState.endX;
+      detState.rot = (detState.endX - detState.startX) / detState.ballR;
+      detState.pauseTimer = 1.6;
+    }
+  }
+
+  function renderDetective() {
+    const ctx = detCtx;
+    drawGridBg(ctx, DET_W, DET_H, 40);
+
+    const ty = detState.tableY;
+    const cy = ty - detState.ballR;
+
+    // Flat wooden tabletop across stage
+    ctx.fillStyle = '#EBD3B4';
+    ctx.fillRect(68, ty, DET_W - 136, 30);
+    ctx.fillStyle = '#D2AC80';
+    ctx.fillRect(68, ty + 26, DET_W - 136, 14);
+    ctx.strokeStyle = '#B38554';
+    ctx.lineWidth = 2.5;
+    ctx.strokeRect(68, ty, DET_W - 136, 40);
+
+    // Tabletop ruler ticks so straight horizontal motion is unmistakable
+    ctx.strokeStyle = '#8F6235';
+    ctx.fillStyle = '#6B4824';
+    ctx.font = '700 15px "Microsoft YaHei", sans-serif';
+    ctx.textAlign = 'center';
+    for (let i = 0; i <= 14; i++) {
+      const tx = detState.startX + i * 103.4;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(tx, ty);
+      ctx.lineTo(tx, ty + 14);
+      ctx.stroke();
+      if (i % 2 === 0) {
+        ctx.fillText(`${i * 10}cm`, tx, ty + 62);
+      }
+    }
+
+    // Subtle start line & height reference
+    ctx.save();
+    ctx.setLineDash([6, 6]);
+    ctx.strokeStyle = 'rgba(29, 107, 255, 0.25)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(detState.startX, 110);
+    ctx.lineTo(detState.startX, ty);
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.fillStyle = '#4A6583';
+    ctx.font = '800 18px "Microsoft YaHei", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('起点', detState.startX, 96);
+
+    // Draw Blue Straight Center Trajectory Line when toggled ON
+    if (detState.showTrace && detState.x > detState.startX + 4) {
+      const pts = [];
+      const steps = Math.max(2, Math.floor((detState.x - detState.startX) / 14));
+      for (let i = 0; i <= steps; i++) {
+        pts.push({
+          x: detState.startX + ((detState.x - detState.startX) * i) / steps,
+          y: cy
+        });
+      }
+      drawDashedTrajectory(ctx, pts, '#1D6BFF', true, 10, detState.ballR + 18);
+
+      // Start center anchor dot
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(detState.startX, cy, 8, 0, Math.PI * 2);
+      ctx.fillStyle = '#1D6BFF';
+      ctx.fill();
+      ctx.strokeStyle = '#FFFFFF';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+      ctx.restore();
+
+      if (detState.x - detState.startX > 220) {
+        drawPillLabel(ctx, '球心轨迹：笔直的蓝色直线', DET_W / 2, 58, '#1D6BFF');
+      }
+    } else if (!detState.showTrace) {
+      drawPillLabel(ctx, '已隐藏球心轨迹线 · 请观察小球一边自转一边向前移动', DET_W / 2, 58, 'rgba(14, 42, 71, 0.85)');
+    }
+
+    // Draw the rolling ball with bold white radial tick line
+    drawGlossyBall(ctx, detState.x, cy, detState.ballR, detState.rot, '#E11D48', '#FFFFFF');
+
+    // Curved self-rotation arrow above the ball to emphasize "rolling"
+    ctx.save();
+    ctx.translate(detState.x, cy);
+    ctx.strokeStyle = '#0E2A47';
+    ctx.lineWidth = 3.5;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.arc(0, 0, detState.ballR + 18, -Math.PI * 0.78, -Math.PI * 0.25);
+    ctx.stroke();
+    // Tiny rotation arrowhead
+    const ax = Math.cos(-Math.PI * 0.25) * (detState.ballR + 18);
+    const ay = Math.sin(-Math.PI * 0.25) * (detState.ballR + 18);
+    ctx.fillStyle = '#0E2A47';
+    ctx.beginPath();
+    ctx.moveTo(ax + 6, ay + 6);
+    ctx.lineTo(ax - 7, ay + 3);
+    ctx.lineTo(ax + 3, ay - 7);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+
+    // Label pointing to rolling motion above ball
+    ctx.fillStyle = '#0E2A47';
+    ctx.font = '800 18px "Microsoft YaHei", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('自转滚动', detState.x, cy - detState.ballR - 30);
+
+    // Slow motion badge inside detective canvas
+    if (detState.slowMo) {
+      drawPillLabel(ctx, '🐢 慢动作 0.5x', DET_W - 120, 42, '#0E2A47');
+    }
+  }
+
+  /* =========================================================
+     8. MAIN ANIMATION LOOP (Lab + Detective + Confetti)
+     ========================================================= */
+  let lastTime = performance.now();
+
+  function tick(now) {
+    const dt = Math.min(0.05, (now - lastTime) / 1000);
+    lastTime = now;
+
+    if (activeModule === 'lab') {
+      updateLab(dt);
+      renderLab();
+    } else if (activeModule === 'detective') {
+      updateDetective(dt);
+      renderDetective();
+    }
+
+    if (confettiParticles.length > 0 && victoryOverlay.classList.contains('visible')) {
+      confettiCtx.clearRect(0, 0, 1920, 1080);
+      for (const p of confettiParticles) {
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        p.rot += p.vrot * dt;
+        if (p.y > 1100) {
+          p.y = -20;
+          p.x = Math.random() * 1920;
+        }
+        confettiCtx.save();
+        confettiCtx.translate(p.x, p.y);
+        confettiCtx.rotate(p.rot);
+        confettiCtx.fillStyle = p.color;
+        confettiCtx.fillRect(-p.size / 2, -p.size * 0.35, p.size, p.size * 0.7);
+        confettiCtx.restore();
+      }
+    }
+
+    requestAnimationFrame(tick);
+  }
+
+  // Initialize everything
+  resetLabState();
+  setThrust(2);
+  buildSortCards();
+  updateSortProgress();
+  renderLab();
+  renderDetective();
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
